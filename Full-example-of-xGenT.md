@@ -1,0 +1,1 @@
+On this page, we walk through and full example of genome-wide gene-based association testing using xGenT. xGenT is a statistical test using a set of correlated SNPs and SNP-specific weights which are/are proportional to their corresponding effects on gene expression, protein abundance, or any other functional measurement.
