@@ -1,0 +1,1 @@
+On this page, we walk through and full example of genome-wide gene-based association testing using MuGenT-Pleiotropy (MuGenT-Pleio) in two populations. MuGenT-Pleio tests the alternative hypothesis that at least one SNP in a gene-specific set is associated with a phenotype in multiple populations simultaneously.
