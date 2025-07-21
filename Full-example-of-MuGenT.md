@@ -1,0 +1,1 @@
+On this page, we walk through and full example of genome-wide gene-based association testing using MuGenT in two populations. MuGenT is a multi-ancestry gene-based association test which leverages genetic correlation between multiple populations to gain power in gene-based association testing.
