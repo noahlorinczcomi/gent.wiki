@@ -1,1 +1,1 @@
-On this page, we walk through and full example of genome-wide gene-based association testing using MuGenT-PH in two populations. MuGenT-PH is a test heterogeneous association of at least one SNP in a gene-specific set between two or more populations defined by genetic ancestry.
+On this page, we walk through and full example of genome-wide gene-based association testing using MuGenT-PH in two populations. MuGenT-PH tests the alternative hypothesis that at least one SNP in a gene-specific set has an effect on a phenotype which differs in magnitude in another population.
