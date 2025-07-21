@@ -1,1 +1,1 @@
-On this page, we walk through and full example of genome-wide gene-based association testing using GenT.
+On this page, we walk through and full example of genome-wide gene-based association testing using GenT. GenT tests the alternative hypothesis that any SNP in a gene-specific set is associated with a phenotype.
