@@ -1,6 +1,6 @@
 On this page, we walk through and full example of genome-wide gene-based association testing using MuGenT in two populations. MuGenT tests the alternative hypothesis that at least one SNP in a gene-specific set is associated with a phenotype in at least one population.
 
-Jump to [**TL;DR**](https://github.com/noahlorinczcomi/gent/wiki/Full-example-of-MuGenT/tldr)
+Jump to [**TL;DR**](https://github.com/noahlorinczcomi/gent/wiki/Full-example-of-MuGenT#tldr)
 
 # Data
 ## Download GWAS summary statistics
