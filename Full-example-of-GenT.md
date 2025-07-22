@@ -46,11 +46,13 @@ ad_result=gent_genomewide(
     ad_gwas,                       # full GWAS summary statistics
     KbWindow=50,                   # Kb window size. SNPs which are within this window will be tested in gene-specific sets
     ld_population='EUR',           # population of the LD reference to use. must match your GWAS population
-    snp='rsid',                    # column name of unique SNP identifier in ad_gwas
-    chromosome='chr',              # column name of chromosome in ad_gwas
-    position='position',           # column name of SNP base pair position (hg19) in ad_gwas
-    effect_allele='effect_allele', # column name of SNP effect allele in ad_gwas
-    z='z',                         # column name of SNP Z-statistic in ad_gwas
+    snp='MarkerName',              # column name of unique SNP identifier in ad_gwas
+    chromosome='Chromosome',       # column name of chromosome in ad_gwas
+    position='Position',           # column name of SNP base pair position (hg19) in ad_gwas
+    effect_allele='Effect_allele', # column name of SNP effect allele in ad_gwas
+    z=NULL,                        # Z-statistic column is not present in ad_gwas so set NULL
+    beta='Beta',                   # column name of estimated effect size of SNP in ad_gwas
+    se='SE',                       # column name of standard error corresponding to estimated effect size of SNP in ad_gwas
     verbose=TRUE)
 ```
 The output data frame looks like this:
@@ -59,14 +61,20 @@ head(ad_result)
 ```
 
 # Plotting
-You can create genome-wide plots of the results using built-in Manhattan (`gent_manhattan`) and quantile-quantile (`gent_qq`) plot functions. These return `ggplot` objects which can be further manipulated after you create them.
+You can create genome-wide plots of the results using built-in Manhattan (`gent_manhattan()`) and quantile-quantile (`gent_qq()`) plot functions. These return `ggplot` objects which can be further manipulated after you create them.
 
 ## Manhattan plot
 ```R
-gent_manhattan(ad_result)
+gent_manhattan(ad_result) + coord_cartesian(ylim=c(0,100))
 ```
+<p align="center">
+  <img src="https://github.com/noahlorinczcomi/gent/blob/main/wiki_images/gent_manhattan.png" width=50%>
+</p>
 
 ## Quantile-Quantile (QQ) plot
 ```R
-gent_qq(ad_result)
+gent_qq(ad_result) + ggtitle('QQ plot of GenT (AD)')
 ```
+<p align="center">
+  <img src="https://github.com/noahlorinczcomi/gent/blob/main/wiki_images/gent_qq.png" width=50%>
+</p>
