@@ -4,7 +4,7 @@ Jump to [**TL;DR**](https://github.com/noahlorinczcomi/gent/wiki/Full-example-of
 
 # Data
 ## Download GWAS summary statistics
-We will use the hospitalized COVID vs population control GWAS performed in a European (EUR) and African (AFR) populations separately. Download the data in the `data` directory like this:
+We will use the hospitalized COVID vs population control GWAS performed in a European (EUR) and African (AFR) populations separately. Download the data like this:
 ```
 cd data
 wget -O HOSPITALIZED_vs_POPULATION_AFR.tsv.gz https://storage.googleapis.com/covid19-hg-public/freeze_7/results/20220403/pop_spec/sumstats/COVID19_HGI_B2_ALL_afr_leave23andme_20220403.tsv.gz
