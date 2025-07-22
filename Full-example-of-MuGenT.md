@@ -1,1 +1,61 @@
 On this page, we walk through and full example of genome-wide gene-based association testing using MuGenT in two populations. MuGenT tests the alternative hypothesis that at least one SNP in a gene-specific set is associated with a phenotype in at least one population.
+
+# Data
+## Download GWAS summary statistics
+We will use the hospitalized COVID vs population control GWAS performed in a European (EUR) and African (AFR) populations separately. Download the data like this:
+```
+cd data
+wget -O HOSPITALIZED_vs_POPULATION_AFR.tsv.gz https://storage.googleapis.com/covid19-hg-public/freeze_7/results/20220403/pop_spec/sumstats/COVID19_HGI_B2_ALL_afr_leave23andme_20220403.tsv.gz
+wget -O HOSPITALIZED_vs_POPULATION_EUR.tsv.gz https://storage.googleapis.com/covid19-hg-public/freeze_7/results/20220403/pop_spec/sumstats/COVID19_HGI_B2_ALL_eur_leave23andme_20220403.tsv.gz
+```
+
+## Preparing GWAS summary statistics
+The GWAS summary statistics from both populations must at least have these columns:
+* **rsID** (`rsid`): Unique SNP identifier
+* **chromosome** (`chr`): Chromosome
+* **hg19 position** (`position`): SNP base pair position in build 37 (hg19)
+* **effect allele** (`effect_allele`): Allele to which SNP associations with the GWAS phenotype correspond
+* **Z-statistic** (`z`): Z-statistic of association between SNP and GWAS phenotype (estimated effect size divided by standard error)
+
+We have added good choices for each of these column names, but later you can specify which names you are using so these are not required.
+
+## Linkage disequilibrium references
+Linkage disequilibrium (LD) reference panels are used to estimate LD correlations between SNPs in gene-specific sets. We have pre-computed these correlations for each gene (-/+50Kb SNP windows around hg19 start/end) for approximately 18,000 genes using the 1000 Genomes Phase 3 reference panels for EUR, AFR, EAS, SAS, and AMR populations. They can be called like this after loading the `gent` R package: `data(hg19geneposEUR)` for EUR, `data(hg19geneposAFR)` for AFR, etc. But note you don't have to do this. The `gent` functions will do it for you perform a genome-wide analysis.
+
+These objects are population-specific R lists and have the following structure:
+```
+str(hg19geneposAFR)
+$chr1
+ $OR4F5
+ $SAMD11
+ ...
+$chr2
+ $FAM110C
+ $NAGK
+ ...
+...
+```
+
+# MuGenT Analysis
+We can now apply gene-based association testing genome-wide. Unlike GenT, MuGenT requires specifying multiple GWAS summary statistics and multiple LD reference populations. (Note that this function can also be used for a multi-trait analysis in a single population, though we don't discuss that here).
+```R
+library(gent)
+library(dplyr)
+setwd('data')
+eur_gwas=data.table::fread('HOSPITALIZED_vs_POPULATION_EUR.tsv.gz') # European COVID GWAS
+afr_gwas=data.table::fread('HOSPITALIZED_vs_POPULATION_AFR.tsv.gz') # African COVID GWAS
+
+# Genome-wide multi-population gene-based association testing (MuGenT)
+covid_result=mugent_genomewide(
+    gwas = list(EUR=eur_gwas, AFR=afr_gwas),                                  # full GWAS summary statistics in each population
+    KbWindow = 50,                                                            # Kb window size of SNP-gene set assignment
+    ld_population = list(EUR='EUR', AFR='AFR'),                               # population of the LD references to use (matching GWAS order)
+    snp = list(EUR='rsid', AFR='rsid'),                                       # column names of unique SNP identifiers
+    chromosome = list(EUR='#CHR', AFR='#CHR'),                                # column names of chromosomes
+    position = list(EUR='POS', AFR='POS'),                                    # column names of SNP base pair positions (hg19)
+    effect_allele = list(EUR='ALT', AFR='ALT'),                               # effect allele column names
+    z = NULL,                                                                 # Z-statistic column is not present in either GWAS so set NULL
+    beta = list(EUR='all_inv_var_meta_beta', AFR='all_inv_var_meta_beta'),    # column names of estimated effect SNP sizes
+    se = list(EUR='all_inv_var_meta_sebeta', AFR='all_inv_var_meta_sebeta'),  # column names of standard errors
+    verbose = TRUE)                                                           # TRUE indicates that progress should be printed to the console
+```
