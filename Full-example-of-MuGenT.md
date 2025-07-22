@@ -28,7 +28,7 @@ Linkage disequilibrium (LD) reference panels are used to estimate LD correlation
 cd data
 mkdir ld_matrices && cd ld_matrices
 wget <LD MATRIX ONLINE LOCATION.tar.gz>
-tar -xzf <ARCHIVE.NAME.tar.gz>
+tar -xzf gene_ld_matrices_1kgv3.tar.gz
 ```
 
 The file structure is like this:
@@ -106,7 +106,7 @@ wget https://storage.googleapis.com/covid19-hg-public/freeze_7/results/20220403/
 
 # download pre-computed LD matrices
 wget <LD MATRIX ONLINE LOCATION/gene_ld_matrices.tar.gz>
-tar -xzf gene_ld_matrices.tar.gz
+tar -xzf gene_ld_matrices_1kgv3.tar.gz
 
 # R
 library(gent)
