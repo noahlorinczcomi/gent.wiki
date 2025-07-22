@@ -37,7 +37,7 @@ $chr2
 ...
 ```
 
-# Analysis
+# GenT Analysis
 We can now apply gene-based association testing genome-wide.
 ```R
 library(gent)
