@@ -44,7 +44,7 @@ library(gent)
 library(dplyr)
 ad_gwas=data.table::fread('AD_Kunkle.txt.gz')
 ad_result=gent_genomewide(
-    ad_gwas,                       # full GWAS summary statistics
+    gwas=ad_gwas,                       # full GWAS summary statistics
     KbWindow=50,                   # Kb window size. SNPs which are within this window will be tested in gene-specific sets
     ld_population='EUR',           # population of the LD reference to use. must match your GWAS population
     snp='MarkerName',              # column name of unique SNP identifier in ad_gwas
