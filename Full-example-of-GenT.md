@@ -1,14 +1,12 @@
 We will go through a full example of genome-wide gene-based association testing using GenT. GenT tests the alternative hypothesis that any SNP in a gene-specific set is associated with a phenotype vs the null that no SNP is associated with the phenotype.
 
-GenT uses GWAS summary statistics and an LD reference panel.
+Jump to [**TL;DR**](https://github.com/noahlorinczcomi/gent/wiki/Full-example-of-GenT/_edit#tldr)
 
 # Data
 ## Download GWAS summary statistics
 We will use Alzheimer's disease (AD) GWAS summary statistics from Kunkle et al. (2019; Stage I European). We will use the `/data` folder as our working directory.
 ```
-cd data
-wget -O AD_Kunkle.txt https://ftp.ebi.ac.uk/pub/databases/gwas/summary_statistics/GCST007001-GCST008000/GCST007511/Kunkle_etal_Stage1_results.txt
-gzip AD_Kunkle.txt
+wget https://ftp.ebi.ac.uk/pub/databases/gwas/summary_statistics/GCST007001-GCST008000/GCST007511/Kunkle_etal_Stage1_results.txt
 ```
 ## Preparing GWAS summary statistics
 The GWAS summary statistics must at least have these columns:
@@ -43,7 +41,7 @@ We can now apply gene-based association testing genome-wide.
 library(gent)
 library(dplyr)
 setwd('data')
-ad_gwas=data.table::fread('AD_Kunkle.txt.gz') # Alzheimer's disease GWAS
+ad_gwas=data.table::fread('Kunkle_etal_Stage1_results.txt') # Alzheimer's disease GWAS
 
 # Genome-wide gene-based association testing (GenT)
 ad_result=gent_genomewide(
@@ -82,3 +80,36 @@ gent_qq(ad_result) + ggtitle('QQ plot of GenT (AD)')
 <p align="center">
   <img src="https://github.com/noahlorinczcomi/gent/blob/main/wiki_images/gent_qq.png" width=50%>
 </p>
+
+
+# TL;DR
+```
+# UNIX
+# download GWAS summary statistics
+wget https://ftp.ebi.ac.uk/pub/databases/gwas/summary_statistics/GCST007001-GCST008000/GCST007511/Kunkle_etal_Stage1_results.txt
+
+# download pre-computed LD matrices
+wget <LD MATRIX ONLINE LOCATION/gene_ld_matrices.tar.gz>
+tar -xzf gene_ld_matrices.tar.gz
+
+# R
+library(gent)
+library(dplyr)
+ad_gwas=data.table::fread('Kunkle_etal_Stage1_results.txt') # Alzheimer's disease GWAS
+
+# Genome-wide gene-based association testing (GenT)
+ad_result=gent_genomewide(
+    gwas=ad_gwas,                       # full GWAS summary statistics
+    KbWindow=50,                   # Kb window size. SNPs which are within this window will be tested in gene-specific sets
+    ld_population='EUR',           # population of the LD reference to use. must match your GWAS population
+    snp='MarkerName',              # column name of unique SNP identifier in ad_gwas
+    chromosome='Chromosome',       # column name of chromosome in ad_gwas
+    position='Position',           # column name of SNP base pair position (hg19) in ad_gwas
+    effect_allele='Effect_allele', # column name of SNP effect allele in ad_gwas
+    z=NULL,                        # Z-statistic column is not present in ad_gwas so set NULL
+    beta='Beta',                   # column name of estimated effect size of SNP in ad_gwas
+    se='SE',                       # column name of standard error corresponding to estimated effect size of SNP in ad_gwas
+    verbose=TRUE)                  # TRUE indicates that progress should be printed to the console
+
+
+```
