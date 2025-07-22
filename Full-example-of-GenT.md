@@ -54,7 +54,7 @@ ad_result=gent_genomewide(
     z=NULL,                        # Z-statistic column is not present in ad_gwas so set NULL
     beta='Beta',                   # column name of estimated effect size of SNP in ad_gwas
     se='SE',                       # column name of standard error corresponding to estimated effect size of SNP in ad_gwas
-    verbose=TRUE)
+    verbose=TRUE)                  # TRUE indicates that progress should be printed to the console
 ```
 The output data frame looks like this:
 ```
