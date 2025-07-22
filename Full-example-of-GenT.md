@@ -42,7 +42,9 @@ We can now apply gene-based association testing genome-wide.
 ```R
 library(gent)
 library(dplyr)
-ad_gwas=data.table::fread('AD_Kunkle.txt.gz')
+ad_gwas=data.table::fread('AD_Kunkle.txt.gz') # Alzheimer's disease GWAS
+
+# Genome-wide gene-based association testing (GenT)
 ad_result=gent_genomewide(
     gwas=ad_gwas,                       # full GWAS summary statistics
     KbWindow=50,                   # Kb window size. SNPs which are within this window will be tested in gene-specific sets
