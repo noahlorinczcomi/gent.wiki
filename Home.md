@@ -1,4 +1,4 @@
-This wiki exists to show you how to apply GenT, MuGenT, MuGenT-PH, MuGenT-Pleiotropy, and/or xGenT genome-wide with a large set of genes. Our [README](https://github.com/noahlorinczcomi/gent) showed you how to apply these methods to single genes at a time.
+This wiki shows you how to apply GenT, MuGenT, MuGenT-PH, MuGenT-Pleiotropy, and/or xGenT genome-wide. Our [README](https://github.com/noahlorinczcomi/gent) showed you how to apply these methods to single genes at a time.
 
 All methods test the association between a trait and any SNP in a gene-specific set ('gene-based association tests').
 
