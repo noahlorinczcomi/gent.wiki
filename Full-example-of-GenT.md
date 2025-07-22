@@ -90,7 +90,7 @@ wget https://ftp.ebi.ac.uk/pub/databases/gwas/summary_statistics/GCST007001-GCST
 
 # download pre-computed LD matrices
 wget <LD MATRIX ONLINE LOCATION/gene_ld_matrices.tar.gz>
-tar -xzf gene_ld_matrices.tar.gz
+tar -xzf gene_ld_matrices_1kgv3.tar.gz
 
 # R
 library(gent)
