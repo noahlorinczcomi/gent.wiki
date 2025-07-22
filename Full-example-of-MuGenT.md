@@ -1,5 +1,28 @@
 On this page, we walk through and full example of genome-wide gene-based association testing using MuGenT in two populations. MuGenT tests the alternative hypothesis that at least one SNP in a gene-specific set is associated with a phenotype in at least one population.
 
+# TL;DR
+```
+library(gent)
+library(dplyr)
+setwd('data')
+eur_gwas=data.table::fread('HOSPITALIZED_vs_POPULATION_EUR.tsv.gz') # European COVID GWAS
+afr_gwas=data.table::fread('HOSPITALIZED_vs_POPULATION_AFR.tsv.gz') # African COVID GWAS
+
+# Genome-wide multi-population gene-based association testing (MuGenT)
+covid_result=mugent_genomewide(
+    gwas = list(EUR=eur_gwas, AFR=afr_gwas),                                  # full GWAS summary statistics in each population
+    KbWindow = 50,                                                            # Kb window size of SNP-gene set assignment
+    ld_population = list(EUR='EUR', AFR='AFR'),                               # population of the LD references to use (matching GWAS order)
+    snp = list(EUR='rsid', AFR='rsid'),                                       # column names of unique SNP identifiers
+    chromosome = list(EUR='#CHR', AFR='#CHR'),                                # column names of chromosomes
+    position = list(EUR='POS', AFR='POS'),                                    # column names of SNP base pair positions (hg19)
+    effect_allele = list(EUR='ALT', AFR='ALT'),                               # effect allele column names
+    z = NULL,                                                                 # Z-statistic column is not present in either GWAS so set NULL
+    beta = list(EUR='all_inv_var_meta_beta', AFR='all_inv_var_meta_beta'),    # column names of estimated effect SNP sizes
+    se = list(EUR='all_inv_var_meta_sebeta', AFR='all_inv_var_meta_sebeta'),  # column names of standard errors
+    verbose = TRUE)                
+```
+
 # Data
 ## Download GWAS summary statistics
 We will use the hospitalized COVID vs population control GWAS performed in a European (EUR) and African (AFR) populations separately. Download the data like this:
