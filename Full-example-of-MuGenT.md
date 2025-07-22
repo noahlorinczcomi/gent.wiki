@@ -1,31 +1,10 @@
 On this page, we walk through and full example of genome-wide gene-based association testing using MuGenT in two populations. MuGenT tests the alternative hypothesis that at least one SNP in a gene-specific set is associated with a phenotype in at least one population.
 
-# TL;DR
-```
-library(gent)
-library(dplyr)
-setwd('data')
-eur_gwas=data.table::fread('HOSPITALIZED_vs_POPULATION_EUR.tsv.gz') # European COVID GWAS
-afr_gwas=data.table::fread('HOSPITALIZED_vs_POPULATION_AFR.tsv.gz') # African COVID GWAS
-
-# Genome-wide multi-population gene-based association testing (MuGenT)
-covid_result=mugent_genomewide(
-    gwas = list(EUR=eur_gwas, AFR=afr_gwas),                                  # full GWAS summary statistics in each population
-    KbWindow = 50,                                                            # Kb window size of SNP-gene set assignment
-    ld_population = list(EUR='EUR', AFR='AFR'),                               # population of the LD references to use (matching GWAS order)
-    snp = list(EUR='rsid', AFR='rsid'),                                       # column names of unique SNP identifiers
-    chromosome = list(EUR='#CHR', AFR='#CHR'),                                # column names of chromosomes
-    position = list(EUR='POS', AFR='POS'),                                    # column names of SNP base pair positions (hg19)
-    effect_allele = list(EUR='ALT', AFR='ALT'),                               # effect allele column names
-    z = NULL,                                                                 # Z-statistic column is not present in either GWAS so set NULL
-    beta = list(EUR='all_inv_var_meta_beta', AFR='all_inv_var_meta_beta'),    # column names of estimated effect SNP sizes
-    se = list(EUR='all_inv_var_meta_sebeta', AFR='all_inv_var_meta_sebeta'),  # column names of standard errors
-    verbose = TRUE)                
-```
+Jump to [**TL;DR**](https://github.com/noahlorinczcomi/gent/wiki/Full-example-of-MuGenT/#TL;DR)
 
 # Data
 ## Download GWAS summary statistics
-We will use the hospitalized COVID vs population control GWAS performed in a European (EUR) and African (AFR) populations separately. Download the data like this:
+We will use the hospitalized COVID vs population control GWAS performed in a European (EUR) and African (AFR) populations separately. Download the data in the `data` directory like this:
 ```
 cd data
 wget -O HOSPITALIZED_vs_POPULATION_AFR.tsv.gz https://storage.googleapis.com/covid19-hg-public/freeze_7/results/20220403/pop_spec/sumstats/COVID19_HGI_B2_ALL_afr_leave23andme_20220403.tsv.gz
@@ -42,8 +21,38 @@ The GWAS summary statistics from both populations must at least have these colum
 
 We have added good choices for each of these column names, but later you can specify which names you are using so these are not required.
 
-## Linkage disequilibrium references
-Linkage disequilibrium (LD) reference panels are used to estimate LD correlations between SNPs in gene-specific sets. We have pre-computed these correlations for each gene (-/+50Kb SNP windows around hg19 start/end) for approximately 18,000 genes using the 1000 Genomes Phase 3 reference panels for EUR, AFR, EAS, SAS, and AMR populations. They can be called like this after loading the `gent` R package: `data(hg19geneposEUR)` for EUR, `data(hg19geneposAFR)` for AFR, etc. But note you don't have to do this. The `gent` functions will do it for you perform a genome-wide analysis.
+## Download Linkage disequilibrium references
+Linkage disequilibrium (LD) reference panels are used to estimate LD correlations between SNPs in gene-specific sets. We have pre-computed these correlations for each gene (-/+50Kb SNP windows around hg19 start/end) for approximately 18,000 genes using the 1000 Genomes Phase 3 reference panels for EUR, AFR, EAS, SAS, and AMR populations. These are too large in file size to be packaged with the `gent` R package so you must download and unpack them like this:
+
+```
+cd data
+mkdir ld_matrices && cd ld_matrices
+wget <LD MATRIX ONLINE LOCATION.tar.gz>
+tar -xzf <ARCHIVE.NAME.tar.gz>
+```
+
+The file structure is like this:
+```
+/EUR 
+  |- chr1
+    |- A3GALT2.Rds
+    |- AADACL3.Rds
+    |- ...
+  |- chr2
+    |- ...
+  |- ...
+
+/AFR 
+  |- chr1
+    |- A3GALT2.Rds
+    |- AADACL3.Rds
+    |- ...
+  |- chr2
+    |- ...
+  |- ...
+
+/...
+```
 
 These objects are population-specific R lists and have the following structure:
 ```
@@ -81,4 +90,41 @@ covid_result=mugent_genomewide(
     beta = list(EUR='all_inv_var_meta_beta', AFR='all_inv_var_meta_beta'),    # column names of estimated effect SNP sizes
     se = list(EUR='all_inv_var_meta_sebeta', AFR='all_inv_var_meta_sebeta'),  # column names of standard errors
     verbose = TRUE)                                                           # TRUE indicates that progress should be printed to the console
+```
+
+
+
+
+
+# TL;DR
+```
+# UNIX
+# download GWAS summary statistics
+mkdir project_folder && cd project_folder
+wget https://storage.googleapis.com/covid19-hg-public/freeze_7/results/20220403/pop_spec/sumstats/COVID19_HGI_B2_ALL_afr_leave23andme_20220403.tsv.gz
+wget https://storage.googleapis.com/covid19-hg-public/freeze_7/results/20220403/pop_spec/sumstats/COVID19_HGI_B2_ALL_eur_leave23andme_20220403.tsv.gz
+
+# download pre-computed LD matrices
+wget <LD MATRIX ONLINE LOCATION/gene_ld_matrices.tar.gz>
+tar -xzf gene_ld_matrices.tar.gz
+
+# R
+library(gent)
+library(dplyr)
+eur_gwas=data.table::fread('COVID19_HGI_B2_ALL_eur_leave23andme_20220403.tsv.gz') # European COVID GWAS
+afr_gwas=data.table::fread('COVID19_HGI_B2_ALL_afr_leave23andme_20220403.tsv.gz') # African COVID GWAS
+
+# Genome-wide multi-population gene-based association testing (MuGenT)
+covid_result=mugent_genomewide(
+    gwas = list(EUR=eur_gwas, AFR=afr_gwas),                                  # full GWAS summary statistics in each population
+    KbWindow = 50,                                                            # Kb window size of SNP-gene set assignment
+    ld_population = list(EUR='EUR', AFR='AFR'),                               # population of the LD references to use (matching GWAS order)
+    snp = list(EUR='rsid', AFR='rsid'),                                       # column names of unique SNP identifiers
+    chromosome = list(EUR='#CHR', AFR='#CHR'),                                # column names of chromosomes
+    position = list(EUR='POS', AFR='POS'),                                    # column names of SNP base pair positions (hg19)
+    effect_allele = list(EUR='ALT', AFR='ALT'),                               # effect allele column names
+    z = NULL,                                                                 # Z-statistic column is not present in either GWAS so set NULL
+    beta = list(EUR='all_inv_var_meta_beta', AFR='all_inv_var_meta_beta'),    # column names of estimated effect SNP sizes
+    se = list(EUR='all_inv_var_meta_sebeta', AFR='all_inv_var_meta_sebeta'),  # column names of standard errors
+    verbose = TRUE)                
 ```
