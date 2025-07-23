@@ -24,3 +24,8 @@ List of 5
  $ mu_h0    : num 5
  $ sigma2_h0: num 2.96
 ```
+
+## References
+1000 Genomes Project Consortium. (2015). A global reference for human genetic variation. Nature, 526(7571), 68.
+
+Suzuki, K., Hatzikotoulas, K., Southam, L., Taylor, H. J., Yin, X., Lorenz, K. M., ... & Kamanu, F. K. (2024). Genetic drivers of heterogeneity in type 2 diabetes pathophysiology. Nature, 627(8003), 347-357.
