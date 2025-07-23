@@ -20,3 +20,8 @@ List of 2
  $ adjusted_significance_quantile: num 1.48
 ```
 This test simply compares a test statistic to a critical value and so returns only whether the null hypothesis was rejected (i.e., `$result == 'pleiotropy'`) or not rejected (i.e., `$result == 'no pleiotropy'`).
+
+## References
+1000 Genomes Project Consortium. (2015). A global reference for human genetic variation. Nature, 526(7571), 68.
+
+Suzuki, K., Hatzikotoulas, K., Southam, L., Taylor, H. J., Yin, X., Lorenz, K. M., ... & Kamanu, F. K. (2024). Genetic drivers of heterogeneity in type 2 diabetes pathophysiology. Nature, 627(8003), 347-357.
