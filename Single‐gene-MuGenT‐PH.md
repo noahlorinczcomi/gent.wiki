@@ -1,1 +1,18 @@
-Single-gene MuGenT-PH
+MuGenT-PH tests the null hypothesis that the gene is not associated with the disease trait at varying magnitudes across populations.
+
+We show how to load our example data for the *PPP3CA* gene and perform a gene-based test of association heterogeneity with type 2 diabetes (T2D) across multiple populations. T2D  Z-statistics are from the GWAS by Suzuki et al. (2024) and the LD matrices are population-specific and estimated using 1000 Genomes Phase 3 samples.
+```
+library(gent)
+data=readRDS('example_MuGenT_data.Rds') # https://github.com/noahlorinczcomi/gent/tree/main/example_data 
+t2d_z=data$t2d_z # (matrix) Z-statistics for 150 SNPs (rows) from the EUR, AFA, SAS, EAS, and HIS (columns) GWAS (allele-harmonized) for PPP3CA gene
+LD_list=data$LD_list # list of population-specific LD matrices for 150 SNPs (allele-harmonized)
+results=mugent_ph(t2d_z,LD_list)
+
+str(results)
+List of 5
+ $ pval     : num 0.00788
+ $ shape    : num 20.2
+ $ rate     : num 0.0269
+ $ mu_h0    : int 750
+ $ sigma2_h0: num 27856
+```
