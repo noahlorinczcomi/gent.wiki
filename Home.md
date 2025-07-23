@@ -2,12 +2,19 @@ This wiki shows you how to apply GenT, MuGenT, MuGenT-PH, MuGenT-Pleiotropy, and
 
 All methods test the association between a trait and any SNP in a gene-specific set ('gene-based association tests').
 
-The following pages will take you to the genome-wide tutorials:
-* [GenT](https://github.com/noahlorinczcomi/gent/wiki/Genome%E2%80%90wide-GenT): Gene-based association test for a single trait in a single population
-* [MuGenT](https://github.com/noahlorinczcomi/gent/wiki/Genome%E2%80%90wide-MuGenT): Gene-based association test for a single trait in multiple populations
-* [MuGenT-PH](https://github.com/noahlorinczcomi/gent/wiki/Genome%E2%80%90wide-MuGenT%E2%80%90PH): Gene-based association test of effect size heterogeneity for a single trait across multiple populations
-* [MuGenT-Pleiotropy](https://github.com/noahlorinczcomi/gent/wiki/Genome%E2%80%90wide-MuGenT%E2%80%90Pleiotropy): Gene-based association test of pleiotropy for a single trait across multiple populations
-* [xGenT](https://github.com/noahlorinczcomi/gent/wiki/Genome%E2%80%90wide-xGenT): Gene-based association test using an xQTL effect size-weighted statistic for a single trait in a single population
-* [GenT-Finemap](https://github.com/noahlorinczcomi/gent/wiki/Genome%E2%80%90wide-GenT%E2%80%90Finemap): Fine-mapping multiple gene-based association test statistics in a large locus
+Jump to examples for testing a **single gene**:
+* [GenT](https://github.com/noahlorinczcomi/gent/wiki/Single%E2%80%90gene-GenT) `gent::gent()`
+* [xGenT](https://github.com/noahlorinczcomi/gent/wiki/Single%E2%80%90gene-xGenT) `gent::gent()`
+* [MuGenT](https://github.com/noahlorinczcomi/gent/wiki/Single%E2%80%90gene-MuGenT) `gent::mugent()`
+* [MuGenT Population heterogeneity](https://github.com/noahlorinczcomi/gent/wiki/Single%E2%80%90gene-MuGenT%E2%80%90PH) `gent::mugent_ph()`
+* [MuGenT Pleiotropy](https://github.com/noahlorinczcomi/gent/wiki/Single%E2%80%90gene-MuGenT%E2%80%90Pleiotropy) `gent::mugent_pleio()`
+
+Jump to examples for testing **genome-wide**:
+* [GenT](https://github.com/noahlorinczcomi/gent/wiki/Genome%E2%80%90wide-GenT) `gent::gent_genomewide()`
+* [xGenT](https://github.com/noahlorinczcomi/gent/wiki/Genome%E2%80%90wide-xGenT) `gent::xgent_genomewide()`
+* [MuGenT](https://github.com/noahlorinczcomi/gent/wiki/Genome%E2%80%90wide-MuGenT) `gent::mugent_genomewide()`
+* [MuGenT Population heterogeneity](https://github.com/noahlorinczcomi/gent/wiki/Genome%E2%80%90wide-MuGenT%E2%80%90PH) `gent::mugent_ph_genomewide()`
+* [MuGenT Pleiotropy](https://github.com/noahlorinczcomi/gent/wiki/Genome%E2%80%90wide-MuGenT%E2%80%90Pleiotropy) `gent::mugent_pleio_genomewide()`
+* [Fine-mapping gene-based test statistics](https://github.com/noahlorinczcomi/gent/wiki/Genome%E2%80%90wide-GenT%E2%80%90Finemap) `gent::gent_pips_genomewide()`
 
 
