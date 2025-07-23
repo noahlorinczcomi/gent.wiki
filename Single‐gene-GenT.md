@@ -2,7 +2,14 @@ GenT tests the null hypothesis that no SNPs in the gene-specific set are associa
 
 ![](https://github.com/noahlorinczcomi/gent/blob/main/overview_images/gent_overview.png)
 
+## Load example data
 We now show how to load our example data for the *SYK* gene and perform a gene-based association test with GenT. Z-statistics are from the Alzheimer's disease (AD) GWAS by Bellenguez et al. (2022) and the LD matrix is estimated using 1000 Genomes Phase 3 European samples.
+```
+data_url="https://raw.githubusercontent.com/noahlorinczcomi/gent/main/example_data/example_GenT_data.Rds"
+data=readRDS(url(data_url))
+```
+
+## Run analysis
 ```
 library(gent)
 data=readRDS('example_GenT_data.Rds') # https://github.com/noahlorinczcomi/gent/tree/main/example_data/example_GenT_data.Rds
