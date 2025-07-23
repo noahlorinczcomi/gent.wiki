@@ -4,7 +4,7 @@ Jump to [**TL;DR**](https://github.com/noahlorinczcomi/gent/wiki/Genome%E2%80%90
 
 # Data
 ## Download GWAS summary statistics
-We will use Alzheimer's disease (AD) GWAS summary statistics from Kunkle et al. (2019; Stage I European). We will use the `/data` folder as our working directory.
+We will use Alzheimer's disease (AD) GWAS summary statistics from Kunkle et al. (2019; Stage I European). The entire example will use the same working directory.
 ```
 wget https://ftp.ebi.ac.uk/pub/databases/gwas/summary_statistics/GCST007001-GCST008000/GCST007511/Kunkle_etal_Stage1_results.txt
 ```
