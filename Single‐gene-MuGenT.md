@@ -3,9 +3,16 @@ MuGenT tests the null hypothesis that no SNPs in the gene-specific set for any p
 ![](https://github.com/noahlorinczcomi/gent/blob/main/overview_images/mugent_overview.png)
 
 We show how to load our example data for the *PPP3CA* gene and perform a gene-based test of association with type 2 diabetes (T2D) integrating GWAS data from African American (AFA), East and South Asian (EAS, SAS), European (EUR), and Hispanic (HIS) populations. T2D Z-statistics are from GWAS by Suzuki et al. (2024) and the LD matrices are population-specific and estimated using 1000 Genomes Phase 3 samples.
+
+## Load example data
+```
+data_url="https://raw.githubusercontent.com/noahlorinczcomi/gent/main/example_data/example_MuGenT_data.Rds"
+data=readRDS(url(data_url))
+```
+
+## Run analysis
 ```
 library(gent)
-data=readRDS('example_MuGenT_data.Rds') # https://github.com/noahlorinczcomi/gent/tree/main/example_data 
 t2d_z=data$t2d_z # (matrix) Z-statistics for 150 SNPs (rows) from the EUR, AFA, SAS, EAS, and HIS (columns) GWAS (allele-harmonized) for PPP3CA gene
 LD_list=data$LD_list # list of population-specific LD matrices for 150 SNPs (allele-harmonized)
 results=mugent(t2d_z,LD_list)
