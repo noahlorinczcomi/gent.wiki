@@ -25,3 +25,8 @@ List of 5
  $ mu_h0    : int 805
  $ sigma2_h0: num 51026
 ```
+
+## References
+1000 Genomes Project Consortium. (2015). A global reference for human genetic variation. Nature, 526(7571), 68.
+
+Bellenguez, C., Küçükali, F., Jansen, I. E., Kleineidam, L., Moreno-Grau, S., Amin, N., ... & Goldhardt, O. (2022). New insights into the genetic etiology of Alzheimer’s disease and related dementias. Nature genetics, 54(4), 412-436.
