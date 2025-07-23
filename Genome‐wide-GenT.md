@@ -1,6 +1,6 @@
 We will go through a full example of genome-wide gene-based association testing using GenT. GenT tests the alternative hypothesis that any SNP in a gene-specific set is associated with a phenotype vs the null that no SNP is associated with the phenotype.
 
-Jump to [**TL;DR**](https://github.com/noahlorinczcomi/gent/wiki/Full-example-of-GenT/_edit#tldr)
+Jump to [**TL;DR**](https://github.com/noahlorinczcomi/gent/wiki/Genome%E2%80%90wide-GenT#tldr)
 
 # Data
 ## Download GWAS summary statistics
