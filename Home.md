@@ -1,4 +1,4 @@
-I am still updating this wiki, so some pages are incomplete (07-24-2025).
+_**I am still updating this wiki, so some pages are incomplete (07-24-2025).**_
 
 This wiki shows you how to apply GenT, MuGenT, MuGenT-PH, MuGenT-Pleiotropy, and/or xGenT to a single gene or genome-wide.
 
