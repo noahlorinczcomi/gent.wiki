@@ -1,1 +1,0 @@
-On this page, we walk through and full example of genome-wide gene-based association testing using MuGenT-PH in two populations. MuGenT-PH tests the alternative hypothesis that at least one SNP in a gene-specific set has an effect on a phenotype which differs in magnitude in another population.
