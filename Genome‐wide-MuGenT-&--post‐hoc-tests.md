@@ -1,12 +1,15 @@
 Jump to [**TL;DR**](https://github.com/noahlorinczcomi/gent/wiki/Genome%E2%80%90wide-MuGenT#tldr)
 
-On this page, we walk through an example of genome-wide gene-based association testing using MuGenT in two populations. You can use more than two populations. MuGenT tests the alternative hypothesis that at least one SNP in a gene-specific set is associated with a phenotype in at least one population.
+On this page, we walk through an example of genome-wide gene-based association testing using MuGenT in two populations.
+* **MuGenT** tests the alternative hypothesis that at least one SNP in a gene-specific set is associated with a phenotype in at least one population.
+* **MuGenT-PH** tests the alternative hypothesis that at least one SNP in a gene-specific set has an effect on a phenotype which differs in magnitude in another population.
+* **MuGenT-Pleio** tests the alternative hypothesis that at least one SNP in a gene-specific set is associated with a phenotype in multiple populations simultaneously.
 
-The `mugent_genomwide()` function will automatically perform MuGenT-PH and MuGenT-Pleiotropy, which test for population heterogeneity and peiotropy, respectively. See the [MuGenT-PH](https://github.com/noahlorinczcomi/gent/wiki/Single%E2%80%90gene-MuGenT%E2%80%90PH) and [MuGenT-Pleio](https://github.com/noahlorinczcomi/gent/wiki/Single%E2%80%90gene-MuGenT%E2%80%90Pleiotropy) pages for single-gene analysis examples.
+The `mugent_genomwide()` function will automatically perform MuGenT, MuGenT-PH, and MuGenT-Pleiotropy. See the [MuGenT](https://github.com/noahlorinczcomi/gent/wiki/Single%E2%80%90gene-MuGenT), [MuGenT-PH](https://github.com/noahlorinczcomi/gent/wiki/Single%E2%80%90gene-MuGenT%E2%80%90PH), and [MuGenT-Pleio](https://github.com/noahlorinczcomi/gent/wiki/Single%E2%80%90gene-MuGenT%E2%80%90Pleiotropy) pages for single-gene analysis examples.
 
 # Data
 ## Download GWAS summary statistics
-We will use the hospitalized COVID vs population control GWAS performed in a European (EUR) and African (AFR) populations separately. Download the data like this:
+We will use the hospitalized COVID vs population control GWAS performed in European (EUR) and African (AFR) populations separately. Download the data like this:
 ```
 cd data
 wget -O HOSPITALIZED_vs_POPULATION_AFR.tsv.gz https://storage.googleapis.com/covid19-hg-public/freeze_7/results/20220403/pop_spec/sumstats/COVID19_HGI_B2_ALL_afr_leave23andme_20220403.tsv.gz
