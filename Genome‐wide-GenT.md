@@ -45,9 +45,9 @@ ad_gwas=data.table::fread('Kunkle_etal_Stage1_results.txt') # Alzheimer's diseas
 
 # Genome-wide gene-based association testing (GenT)
 ad_result=gent_genomewide(
-    gwas=ad_gwas,                       # full GWAS summary statistics
-    KbWindow=50,                   # Kb window size. SNPs which are within this window will be tested in gene-specific sets
+    gwas=ad_gwas,                  # full GWAS summary statistics
     ld_population='EUR',           # population of the LD reference to use. must match your GWAS population
+    KbWindow=50,                   # Kb window size. SNPs which are within this window will be tested in gene-specific sets
     snp='MarkerName',              # column name of unique SNP identifier in ad_gwas
     chromosome='Chromosome',       # column name of chromosome in ad_gwas
     position='Position',           # column name of SNP base pair position (hg19) in ad_gwas
