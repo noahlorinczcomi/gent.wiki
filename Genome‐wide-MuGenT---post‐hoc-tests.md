@@ -1,6 +1,8 @@
-On this page, we walk through and full example of genome-wide gene-based association testing using MuGenT in two populations. MuGenT tests the alternative hypothesis that at least one SNP in a gene-specific set is associated with a phenotype in at least one population.
-
 Jump to [**TL;DR**](https://github.com/noahlorinczcomi/gent/wiki/Genome%E2%80%90wide-MuGenT#tldr)
+
+On this page, we walk through an example of genome-wide gene-based association testing using MuGenT in two populations. You can use more than two populations. MuGenT tests the alternative hypothesis that at least one SNP in a gene-specific set is associated with a phenotype in at least one population.
+
+The `mugent_genomwide()` function will automatically perform MuGenT-PH and MuGenT-Pleiotropy, which test for population heterogeneity and peiotropy, respectively. See the [MuGenT-PH](https://github.com/noahlorinczcomi/gent/wiki/Single%E2%80%90gene-MuGenT%E2%80%90PH) and [MuGenT-Pleio](https://github.com/noahlorinczcomi/gent/wiki/Single%E2%80%90gene-MuGenT%E2%80%90Pleiotropy) pages for single-gene analysis examples.
 
 # Data
 ## Download GWAS summary statistics
@@ -91,7 +93,6 @@ covid_result=mugent_genomewide(
     se = list(EUR='all_inv_var_meta_sebeta', AFR='all_inv_var_meta_sebeta'),  # column names of standard errors
     verbose = TRUE)                                                           # TRUE indicates that progress should be printed to the console
 ```
-
 
 
 
