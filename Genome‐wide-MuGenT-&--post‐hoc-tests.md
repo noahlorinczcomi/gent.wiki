@@ -76,28 +76,66 @@ $chr2
 # MuGenT Analysis
 We can now apply gene-based association testing genome-wide. Unlike GenT, MuGenT requires specifying multiple GWAS summary statistics and multiple LD reference populations. (Note that this function can also be used for a multi-trait analysis in a single population, though we don't discuss that here).
 ```R
+library(data.table)
 library(gent)
 library(dplyr)
-setwd('data')
-eur_gwas=data.table::fread('HOSPITALIZED_vs_POPULATION_EUR.tsv.gz') # European COVID GWAS
-afr_gwas=data.table::fread('HOSPITALIZED_vs_POPULATION_AFR.tsv.gz') # African COVID GWAS
+# load full GWAS summary statistics for European (eur_gwas) and African (afr_gwas) populations
+eur_gwas=fread('HOSPITALIZED_vs_POPULATION_EUR.tsv.gz') # European COVID GWAS
+afr_gwas=fread('HOSPITALIZED_vs_POPULATION_AFR.tsv.gz') # African COVID GWAS
+
+# add Z-scores
+eur_gwas=eur_gwas %>% mutate(z=all_inv_var_meta_beta/all_inv_var_meta_sebeta)
+afr_gwas=afr_gwas %>% mutate(z=all_inv_var_meta_beta/all_inv_var_meta_sebeta)
 
 # Genome-wide multi-population gene-based association testing (MuGenT)
 covid_result=mugent_genomewide(
-    gwas = list(EUR=eur_gwas, AFR=afr_gwas),                                  # full GWAS summary statistics in each population
-    KbWindow = 50,                                                            # Kb window size of SNP-gene set assignment
-    ld_population = list(EUR='EUR', AFR='AFR'),                               # population of the LD references to use (matching GWAS order)
-    snp = list(EUR='rsid', AFR='rsid'),                                       # column names of unique SNP identifiers
-    chromosome = list(EUR='#CHR', AFR='#CHR'),                                # column names of chromosomes
-    position = list(EUR='POS', AFR='POS'),                                    # column names of SNP base pair positions (hg19)
-    effect_allele = list(EUR='ALT', AFR='ALT'),                               # effect allele column names
-    z = NULL,                                                                 # Z-statistic column is not present in either GWAS so set NULL
-    beta = list(EUR='all_inv_var_meta_beta', AFR='all_inv_var_meta_beta'),    # column names of estimated effect SNP sizes
-    se = list(EUR='all_inv_var_meta_sebeta', AFR='all_inv_var_meta_sebeta'),  # column names of standard errors
-    verbose = TRUE)                                                           # TRUE indicates that progress should be printed to the console
+    gwas_list = list(EUR=eur_gwas, AFR=afr_gwas),     # full GWAS summary statistics in each population
+    ld_population_list = list(EUR='EUR', AFR='AFR'),  # populations of the LD references to use (matching GWAS order)
+    KbWindow = 50,                                    # Kb window size of SNP-gene set assignment
+    snp_list = list(EUR='rsid', AFR='rsid'),          # column names of unique SNP identifiers
+    chromosome_list = list(EUR='#CHR', AFR='#CHR'),   # column names of chromosomes
+    position_list = list(EUR='POS', AFR='POS'),       # column names of SNP base pair positions (hg19)
+    effect_allele_list = list(EUR='ALT', AFR='ALT'),  # effect allele column names
+    z_list = list(EUR='z', AFR='z'),                  # Z-statistic column is not present in either GWAS so set NULL
+    verbose = TRUE)                                   # TRUE indicates progress should be printed to the console
 ```
 
+This returns a list that has three entries:
+1) `covid_result$MuGenT`: R `data.frame` of MuGenT testing results
+2) `covid_result$MuGenT-PH`: R `data.frame` of MuGenT-PH testing results
+3) `covid_result$MuGenT-Pleiotropy`: R `data.frame` of MuGenT-Pleiotropy testing results
 
+Here is an example of what the output looks like:
+```
+> str(covid_result)
+List of 3
+ $ MuGenT           :'data.frame':	436 obs. of  8 variables:
+  ..$ test     : chr [1:436] "MuGenT" "MuGenT" "MuGenT" "MuGenT" ...
+  ..$ gene     : chr [1:436] "A4GALT" "ACO2" "ACR" "ADM2" ...
+  ..$ chr      : num [1:436] 22 22 22 22 22 22 22 22 22 22 ...
+  ..$ pval     : num [1:436] 0.43 0.874 0.518 0.59 0.519 ...
+  ..$ shape    : num [1:436] 8.71 1.65 9.47 11.08 2.98 ...
+  ..$ rate     : num [1:436] 4.356 0.823 4.733 5.541 1.492 ...
+  ..$ mu_h0    : num [1:436] 2 2 2 2 2 2 2 2 2 2 ...
+  ..$ sigma2_h0: num [1:436] 0.459 2.429 0.423 0.361 1.34 ...
+ $ MuGenT-PH        :'data.frame':	436 obs. of  8 variables:
+  ..$ test     : chr [1:436] "MuGenT-PH" "MuGenT-PH" "MuGenT-PH" "MuGenT-PH" ...
+  ..$ gene     : chr [1:436] "A4GALT" "ACO2" "ACR" "ADM2" ...
+  ..$ chr      : num [1:436] 22 22 22 22 22 22 22 22 22 22 ...
+  ..$ pval     : num [1:436] 0.039 0.3192 0.4647 0.2044 0.0533 ...
+  ..$ shape    : num [1:436] 11.9 2.62 12.95 16.35 4.34 ...
+  ..$ rate     : num [1:436] 0.01086 0.00681 0.04316 0.0351 0.0112 ...
+  ..$ mu_h0    : int [1:436] 1096 384 300 466 388 274 592 780 266 696 ...
+  ..$ sigma2_h0: num [1:436] 100920 56351 6950 13278 34655 ...
+ $ MuGenT-Pleiotropy:'data.frame':	436 obs. of  5 variables:
+  ..$ test                          : chr [1:436] "MuGenT-Pleiotropy" "MuGenT-Pleiotropy" "MuGenT-Pleiotropy" "MuGenT-Pleiotropy" ...
+  ..$ gene                          : chr [1:436] "A4GALT" "ACO2" "ACR" "ADM2" ...
+  ..$ chr                           : num [1:436] 22 22 22 22 22 22 22 22 22 22 ...
+  ..$ result                        : chr [1:436] "no pleiotropy" "no pleiotropy" "no pleiotropy" "no pleiotropy" ...
+  ..$ adjusted_significance_quantile: num [1:436] 14.4 13.2 13.9 14.1 13 ...
+```
+
+Please see the single gene analysis [MuGenT](https://github.com/noahlorinczcomi/gent/wiki/Single%E2%80%90gene-MuGenT), [MuGenT-PH](https://github.com/noahlorinczcomi/gent/wiki/Single%E2%80%90gene-MuGenT%E2%80%90PH), and [MuGenT-Pleiotropy](https://github.com/noahlorinczcomi/gent/wiki/Single%E2%80%90gene-MuGenT%E2%80%90Pleiotropy) pages for descriptions of the column names of each output data frame.
 
 
 # TL;DR
@@ -115,20 +153,22 @@ tar -xzf gene_ld_matrices_1kgv3.tar.gz
 # R
 library(gent)
 library(dplyr)
+# load full GWAS summary statistics for European (eur_gwas) and African (afr_gwas) populations
 eur_gwas=data.table::fread('COVID19_HGI_B2_ALL_eur_leave23andme_20220403.tsv.gz') # European COVID GWAS
 afr_gwas=data.table::fread('COVID19_HGI_B2_ALL_afr_leave23andme_20220403.tsv.gz') # African COVID GWAS
+# add Z-scores
+eur_gwas=eur_gwas %>% mutate(z=all_inv_var_meta_beta/all_inv_var_meta_sebeta)
+afr_gwas=afr_gwas %>% mutate(z=all_inv_var_meta_beta/all_inv_var_meta_sebeta)
 
 # Genome-wide multi-population gene-based association testing (MuGenT)
 covid_result=mugent_genomewide(
-    gwas = list(EUR=eur_gwas, AFR=afr_gwas),                                  # full GWAS summary statistics in each population
-    KbWindow = 50,                                                            # Kb window size of SNP-gene set assignment
-    ld_population = list(EUR='EUR', AFR='AFR'),                               # population of the LD references to use (matching GWAS order)
-    snp = list(EUR='rsid', AFR='rsid'),                                       # column names of unique SNP identifiers
-    chromosome = list(EUR='#CHR', AFR='#CHR'),                                # column names of chromosomes
-    position = list(EUR='POS', AFR='POS'),                                    # column names of SNP base pair positions (hg19)
-    effect_allele = list(EUR='ALT', AFR='ALT'),                               # effect allele column names
-    z = NULL,                                                                 # Z-statistic column is not present in either GWAS so set NULL
-    beta = list(EUR='all_inv_var_meta_beta', AFR='all_inv_var_meta_beta'),    # column names of estimated effect SNP sizes
-    se = list(EUR='all_inv_var_meta_sebeta', AFR='all_inv_var_meta_sebeta'),  # column names of standard errors
-    verbose = TRUE)                
+    gwas_list = list(EUR=eur_gwas, AFR=afr_gwas),     # full GWAS summary statistics in each population
+    ld_population_list = list(EUR='EUR', AFR='AFR'),  # populations of the LD references to use (matching GWAS order)
+    KbWindow = 50,                                    # Kb window size of SNP-gene set assignment
+    snp_list = list(EUR='rsid', AFR='rsid'),          # column names of unique SNP identifiers
+    chromosome_list = list(EUR='#CHR', AFR='#CHR'),   # column names of chromosomes
+    position_list = list(EUR='POS', AFR='POS'),       # column names of SNP base pair positions (hg19)
+    effect_allele_list = list(EUR='ALT', AFR='ALT'),  # effect allele column names
+    z_list = list(EUR='z', AFR='z'),                  # Z-statistic column is not present in either GWAS so set NULL
+    verbose = TRUE)                                   # TRUE indicates progress should be printed to the console      
 ```
