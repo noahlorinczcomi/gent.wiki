@@ -5,7 +5,7 @@ xGenT tests the null hypothesis that no SNPs in the gene-specific set are associ
 ## Load example data
 We now show how to load our example data for the *RIPK2* gene and perform a gene-based association test integrating brain eQTLs with xGenT. Disease Z-statistics are from the Alzheimer's disease GWAS by Bellenguez et al. (2022); eQTL Z-statistics are from GTEx v8 (https://gtexportal.org/home/) in cerebellum, spinal cord, frontal cortex, cortex, and hippocampal tissues; the LD matrix is estimated using 1000 Genomes Phase 3 European samples.
 ```
-data_url="https://raw.githubusercontent.com/noahlorinczcomi/gent/main/example_data/example_GenT_data.Rds"
+data_url="https://raw.githubusercontent.com/noahlorinczcomi/gent/main/example_data/example_xGenT_data.Rds"
 data=readRDS(url(data_url))
 ```
 
