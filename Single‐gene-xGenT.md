@@ -9,6 +9,26 @@ data_url="https://raw.githubusercontent.com/noahlorinczcomi/gent/main/example_da
 data=readRDS(url(data_url))
 ```
 
+The data looks like this:
+```
+str(data)
+ $ ad_z  : Named num [1:58] 2.098 2.012 1.123 -0.108 -2.627 ...
+  ..- attr(*, "names")= chr [1:58] "rs218899" "rs218904" "rs7841459" "rs11988552" ...
+ $ eqtl_z: num [1:58, 1:5] 0 0 0 0 1.47 ...
+  ..- attr(*, "dimnames")=List of 2
+  .. ..$ : chr [1:58] "rs218899" "rs218904" "rs7841459" "rs11988552" ...
+  .. ..$ : chr [1:5] "cortex" "cerebellum" "frontal_cortex" "hippocampus" ...
+ $ LD    : num [1:58, 1:58] 1 -0.581 -0.297 -0.101 0.892 ...
+  ..- attr(*, "dimnames")=List of 2
+  .. ..$ : chr [1:58] "rs218899" "rs218904" "rs7841459" "rs11988552" ...
+  .. ..$ : chr [1:58] "rs218899" "rs218904" "rs7841459" "rs11988552" ...
+```
+
+And represents the following:
+* `ad_z`: vector of estimated SNP effect sizes on Alzheimer's disease risk
+* `eqtl_z`: matrix of estimated SNP effect sizes on *RIPK2* gene expression cortex, cerebellum, frontal cortex, hippocampus, and spinal cord tissues. Tissues are in columns of `eqtl_z`.
+* `LD`: LD matrix for the tested SNPs (estimated using the 1000 Genomes Phase 3 European reference panel).
+
 ## Run analysis
 ```
 library(gent)
