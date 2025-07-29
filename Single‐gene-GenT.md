@@ -24,6 +24,8 @@ And represents the following:
 * `ad_z`: vector of estimated SNP effect sizes on Alzheimer's disease risk
 * `LD`: LD matrix for the tested SNPs (estimated using the 1000 Genomes Phase 3 European reference panel).
 
+See our [Using the LD Matrix](https://github.com/noahlorinczcomi/gent/wiki/Using-the-LD-matrix) page for instructions on how to download pre-computed LD or calculate your own.
+
 ## Run analysis
 ```
 library(gent)
