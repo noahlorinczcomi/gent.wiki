@@ -1,24 +1,57 @@
 MuGenT-Pleiotropy tests the null hypothesis that the gene is not associated with the disease trait in all populations.
 
 ## Load example data
-We show how to load our example data for the *PPP3CA* gene and perform a gene-based test of pleiotropy across multiple  populations for type 2 diabetes (T2D). T2D  Z-statistics are from the GWAS by Suzuki et al. (2024) and the LD matrices are population-specific and estimated using 1000 Genomes Phase 3 samples.
+We show how to load our example data for the *PPP3CA* gene and perform a gene-based test of association with type 2 diabetes (T2D) integrating GWAS data from African American (AFA), East and South Asian (EAS, SAS), European (EUR), and Hispanic (HIS) populations. T2D Z-statistics are from GWAS by Suzuki et al. (2024) and the LD matrices are population-specific and estimated using 1000 Genomes Phase 3 samples.
 ```
 data_url="https://raw.githubusercontent.com/noahlorinczcomi/gent/main/example_data/example_MuGenT_data.Rds"
 data=readRDS(url(data_url))
 ```
 
+This is what the data looks like:
+```
+str(data)
+List of 2
+ $ t2d_Z  : num [1:150, 1:5] 0.8 -0.832 -0.38 1.973 -1.875 ...
+  ..- attr(*, "dimnames")=List of 2
+  .. ..$ : chr [1:150] "rs12649554" "rs17030692" "rs2645371" "rs2132693" ...
+  .. ..$ : chr [1:5] "EUR" "AFA" "EAS" "SAS" ...
+ $ LD_list:List of 5
+  ..$ : num [1:150, 1:150] 1 -0.00303 0.30058 0.17293 0.03474 ...
+  .. ..- attr(*, "dimnames")=List of 2
+  .. .. ..$ : chr [1:150] "rs12649554" "rs17030692" "rs2645371" "rs2132693" ...
+  .. .. ..$ : chr [1:150] "rs12649554" "rs17030692" "rs2645371" "rs2132693" ...
+  ..$ : num [1:150, 1:150] 1 0.08 0.3167 -0.0168 0.1342 ...
+  .. ..- attr(*, "dimnames")=List of 2
+  .. .. ..$ : chr [1:150] "rs12649554" "rs17030692" "rs2645371" "rs2132693" ...
+  .. .. ..$ : chr [1:150] "rs12649554" "rs17030692" "rs2645371" "rs2132693" ...
+  ..$ : num [1:150, 1:150] 1 0.4351 -0.5182 0.4365 0.0442 ...
+  .. ..- attr(*, "dimnames")=List of 2
+  .. .. ..$ : chr [1:150] "rs12649554" "rs17030692" "rs2645371" "rs2132693" ...
+  .. .. ..$ : chr [1:150] "rs12649554" "rs17030692" "rs2645371" "rs2132693" ...
+  ..$ : num [1:150, 1:150] 1 -0.216 0.517 -0.337 0.17 ...
+  .. ..- attr(*, "dimnames")=List of 2
+  .. .. ..$ : chr [1:150] "rs12649554" "rs17030692" "rs2645371" "rs2132693" ...
+  .. .. ..$ : chr [1:150] "rs12649554" "rs17030692" "rs2645371" "rs2132693" ...
+  ..$ : num [1:150, 1:150] 1 0.1839 -0.4125 0.4283 0.0191 ...
+  .. ..- attr(*, "dimnames")=List of 2
+  .. .. ..$ : chr [1:150] "rs12649554" "rs17030692" "rs2645371" "rs2132693" ...
+  .. .. ..$ : chr [1:150] "rs12649554" "rs17030692" "rs2645371" "rs2132693" ...
+```
+
+See our [Using the LD Matrix](https://github.com/noahlorinczcomi/gent/wiki/Using-the-LD-Matrix) page for instructions on how to download pre-computed LD or calculate your own.
+
 ## Run analysis
 ```
 library(gent)
-t2d_z=data$t2d_z # (matrix) Z-statistics for 150 SNPs (rows) from the EUR, AFA, SAS, EAS, and HIS (columns) GWAS (allele-harmonized) for PPP3CA gene
-LD_list=data$LD_list # list of population-specific LD matrices for 150 SNPs (allele-harmonized)
-results=mugent_pleio(t2d_z,LD_list)
+library(magrittr)
+results=data %$% mugent_pleio(t2d_Z,LD_list)
 
 str(results)
 List of 2
  $ result                        : chr "pleiotropy"
  $ adjusted_significance_quantile: num 1.48
 ```
+
 This test simply compares a test statistic to a critical value and so returns only whether the null hypothesis was rejected (i.e., `$result == 'pleiotropy'`) or not rejected (i.e., `$result == 'no pleiotropy'`).
 
 ## References
