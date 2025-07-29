@@ -9,12 +9,44 @@ data_url="https://raw.githubusercontent.com/noahlorinczcomi/gent/main/example_da
 data=readRDS(url(data_url))
 ```
 
+This is what the data looks like:
+```
+str(data)
+List of 2
+ $ t2d_Z  : num [1:150, 1:5] 0.8 -0.832 -0.38 1.973 -1.875 ...
+  ..- attr(*, "dimnames")=List of 2
+  .. ..$ : chr [1:150] "rs12649554" "rs17030692" "rs2645371" "rs2132693" ...
+  .. ..$ : chr [1:5] "EUR" "AFA" "EAS" "SAS" ...
+ $ LD_list:List of 5
+  ..$ : num [1:150, 1:150] 1 -0.00303 0.30058 0.17293 0.03474 ...
+  .. ..- attr(*, "dimnames")=List of 2
+  .. .. ..$ : chr [1:150] "rs12649554" "rs17030692" "rs2645371" "rs2132693" ...
+  .. .. ..$ : chr [1:150] "rs12649554" "rs17030692" "rs2645371" "rs2132693" ...
+  ..$ : num [1:150, 1:150] 1 0.08 0.3167 -0.0168 0.1342 ...
+  .. ..- attr(*, "dimnames")=List of 2
+  .. .. ..$ : chr [1:150] "rs12649554" "rs17030692" "rs2645371" "rs2132693" ...
+  .. .. ..$ : chr [1:150] "rs12649554" "rs17030692" "rs2645371" "rs2132693" ...
+  ..$ : num [1:150, 1:150] 1 0.4351 -0.5182 0.4365 0.0442 ...
+  .. ..- attr(*, "dimnames")=List of 2
+  .. .. ..$ : chr [1:150] "rs12649554" "rs17030692" "rs2645371" "rs2132693" ...
+  .. .. ..$ : chr [1:150] "rs12649554" "rs17030692" "rs2645371" "rs2132693" ...
+  ..$ : num [1:150, 1:150] 1 -0.216 0.517 -0.337 0.17 ...
+  .. ..- attr(*, "dimnames")=List of 2
+  .. .. ..$ : chr [1:150] "rs12649554" "rs17030692" "rs2645371" "rs2132693" ...
+  .. .. ..$ : chr [1:150] "rs12649554" "rs17030692" "rs2645371" "rs2132693" ...
+  ..$ : num [1:150, 1:150] 1 0.1839 -0.4125 0.4283 0.0191 ...
+  .. ..- attr(*, "dimnames")=List of 2
+  .. .. ..$ : chr [1:150] "rs12649554" "rs17030692" "rs2645371" "rs2132693" ...
+  .. .. ..$ : chr [1:150] "rs12649554" "rs17030692" "rs2645371" "rs2132693" ...
+```
+
+See our [Using the LD Matrix](https://github.com/noahlorinczcomi/gent/wiki/Using-the-LD-Matrix) page for instructions on how to download pre-computed LD or calculate your own.
+
 ## Run analysis
 ```
 library(gent)
-t2d_z=data$t2d_z # (matrix) Z-statistics for 150 SNPs (rows) from the EUR, AFA, SAS, EAS, and HIS (columns) GWAS (allele-harmonized) for PPP3CA gene
-LD_list=data$LD_list # list of population-specific LD matrices for 150 SNPs (allele-harmonized)
-results=mugent(t2d_z,LD_list)
+library(magrittr)
+results=data %$% mugent(t2d_Z,LD_list)
 
 str(results)
 List of 5
@@ -24,6 +56,13 @@ List of 5
  $ mu_h0    : num 5
  $ sigma2_h0: num 2.96
 ```
+
+The results represent the following:
+* `pval`: P-value testing the gene-based null hypothesis
+* `shape`: shape parameter of the Gamma null distribution
+* `rate`: rate parameter of the Gamma null distribution
+* `mu_h0`: expected value of the test statistic under the null hypothesis
+* `sigma2_h0`: variance of the test statistic under the null hypothesis
 
 ## References
 1000 Genomes Project Consortium. (2015). A global reference for human genetic variation. Nature, 526(7571), 68.
