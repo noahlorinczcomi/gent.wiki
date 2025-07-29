@@ -9,13 +9,26 @@ data_url="https://raw.githubusercontent.com/noahlorinczcomi/gent/main/example_da
 data=readRDS(url(data_url))
 ```
 
+The data looks like this:
+```
+str(data)
+List of 3
+ $ z  : num [1:805] -3.35 -1.14 -3.34 -3.3 -1.01 ...
+ $ LD : num [1:805, 1:805] 1 -0.0802 0.95 0.9468 -0.3439 ...
+  ..- attr(*, "dimnames")=List of 2
+  .. ..$ : chr [1:805] "rs12380216" "rs34993748" "rs10993665" "rs10993666" ...
+  .. ..$ : chr [1:805] "rs12380216" "rs34993748" "rs10993665" "rs10993666" ...
+```
+
+And represents the following:
+* `ad_z`: vector of estimated SNP effect sizes on Alzheimer's disease risk
+* `LD`: LD matrix for the tested SNPs (estimated using the 1000 Genomes Phase 3 European reference panel).
+
 ## Run analysis
 ```
 library(gent)
-data=readRDS('example_GenT_data.Rds') # https://github.com/noahlorinczcomi/gent/tree/main/example_data/example_GenT_data.Rds
-z=data$z # (vector) AD Z-statistics for 805 SNPs corresponding to SYK gene
-LD=data$LD # (matrix) LD matrix for the 805 SNPs (allele-harmonized)
-results=gent(z,LD)
+library(magrittr)
+results=data %$% gent(z, LD)
 
 str(results)
 List of 5
