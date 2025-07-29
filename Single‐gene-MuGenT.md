@@ -50,11 +50,11 @@ results=data %$% mugent(t2d_Z,LD_list)
 
 str(results)
 List of 5
- $ pval     : num 4.61e-47
- $ shape    : num 8.44
- $ rate     : num 1.69
+ $ pval     : num 5.52e-47
+ $ shape    : num 8.42
+ $ rate     : num 1.68
  $ mu_h0    : num 5
- $ sigma2_h0: num 2.96
+ $ sigma2_h0: num 2.97
 ```
 
 The results represent the following:
