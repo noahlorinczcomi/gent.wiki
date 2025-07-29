@@ -50,3 +50,10 @@ The results represent the following:
 * `rate`: rate parameter of the Gamma null distribution
 * `mu_h0`: expected value of the test statistic under the null hypothesis
 * `sigma2_h0`: variance of the test statistic under the null hypothesis
+
+## References
+Lonsdale, J., Thomas, J., Salvatore, M., Phillips, R., Lo, E., Shad, S., ... & Moore, H. F. (2013). The genotype-tissue expression (GTEx) project. Nature genetics, 45(6), 580-585.
+
+1000 Genomes Project Consortium. (2015). A global reference for human genetic variation. Nature, 526(7571), 68.
+
+Bellenguez, C., Küçükali, F., Jansen, I. E., Kleineidam, L., Moreno-Grau, S., Amin, N., ... & Goldhardt, O. (2022). New insights into the genetic etiology of Alzheimer’s disease and related dementias. Nature genetics, 54(4), 412-436.
