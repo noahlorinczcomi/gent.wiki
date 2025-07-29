@@ -24,6 +24,8 @@ str(data)
   .. ..$ : chr [1:58] "rs218899" "rs218904" "rs7841459" "rs11988552" ...
 ```
 
+See our [Using the LD Matrix](https://github.com/noahlorinczcomi/gent/wiki/Using-the-LD-Matrix) page for instructions on how to download pre-computed LD or calculate your own.
+
 And represents the following:
 * `ad_z`: vector of estimated SNP effect sizes on Alzheimer's disease risk
 * `eqtl_z`: matrix of estimated SNP effect sizes on *RIPK2* gene expression cortex, cerebellum, frontal cortex, hippocampus, and spinal cord tissues. Tissues are in columns of `eqtl_z`.
