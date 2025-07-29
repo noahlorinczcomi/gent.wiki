@@ -32,11 +32,8 @@ And represents the following:
 ## Run analysis
 ```
 library(gent)
-data=readRDS('example_xGenT_data.Rds') # https://github.com/noahlorinczcomi/gent/tree/main/example_data 
-ad_z=data$ad_z # (vector) Z-statistics for 58 SNPs from the AD GWAS for RIPK2 gene
-eqtl_z=data$eqtl_z # (matrix) Z-statistics for same 58 SNPs (allele-harmonized) for gene expression association
-LD=data$LD # (matrix) LD matrix for 58 SNPs (allele-harmonized)
-results=gent(ad_z,LD,xqtl_Z=eqtl_z) # adding `xqtl_Z` weighting matrix makes it xGenT
+library(magrittr)
+results=data %$% gent(ad_z, LD, xqtl_Z=eqtl_z) # adding `xqtl_Z` weighting matrix makes it xGenT
 
 str(results)
 List of 5
@@ -46,3 +43,10 @@ List of 5
  $ mu_h0    : num 135
  $ sigma2_h0: num 34818
 ```
+
+The results represent the following:
+* `pval`: P-value testing the gene-based null hypothesis
+* `shape`: shape parameter of the Gamma null distribution
+* `rate`: rate parameter of the Gamma null distribution
+* `mu_h0`: expected value of the test statistic under the null hypothesis
+* `sigma2_h0`: variance of the test statistic under the null hypothesis
