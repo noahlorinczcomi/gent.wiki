@@ -91,6 +91,7 @@ afr_gwas=afr_gwas %>% mutate(z=all_inv_var_meta_beta/all_inv_var_meta_sebeta)
 covid_result=mugent_genomewide(
     gwas_list = list(EUR=eur_gwas, AFR=afr_gwas),     # full GWAS summary statistics in each population
     ld_population_list = list(EUR='EUR', AFR='AFR'),  # populations of the LD references to use (matching GWAS order)
+    ld_directory='ld_directory',                      # directory in which you executed LD.fetch
     KbWindow = 50,                                    # Kb window size of SNP-gene set assignment
     snp_list = list(EUR='rsid', AFR='rsid'),          # column names of unique SNP identifiers
     chromosome_list = list(EUR='#CHR', AFR='#CHR'),   # column names of chromosomes
