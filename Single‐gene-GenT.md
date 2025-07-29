@@ -26,6 +26,13 @@ List of 5
  $ sigma2_h0: num 51026
 ```
 
+The results represent the following:
+* `pval`: P-value testing the gene-based null hypothesis
+* `shape`: shape parameter of the Gamma null distribution
+* `rate`: rate parameter of the Gamma null distribution
+* `mu_h0`: expected value of the test statistic under the null hypothesis
+* `sigma2_h0`: variance of the test statistic under the null hypothesis
+
 ## References
 1000 Genomes Project Consortium. (2015). A global reference for human genetic variation. Nature, 526(7571), 68.
 
