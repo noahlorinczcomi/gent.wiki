@@ -47,6 +47,7 @@ ad_gwas=data.table::fread('Kunkle_etal_Stage1_results.txt') # Alzheimer's diseas
 ad_result=gent_genomewide(
     gwas=ad_gwas,                  # full GWAS summary statistics
     ld_population='EUR',           # population of the LD reference to use. must match your GWAS population
+    ld_directory='ld_directory',   # directory in which you executed LD.fetch
     KbWindow=50,                   # Kb window size. SNPs which are within this window will be tested in gene-specific sets
     snp='MarkerName',              # column name of unique SNP identifier in ad_gwas
     chromosome='Chromosome',       # column name of chromosome in ad_gwas
