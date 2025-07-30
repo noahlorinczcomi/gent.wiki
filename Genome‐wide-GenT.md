@@ -19,21 +19,7 @@ The GWAS summary statistics must at least have these columns:
 We have added good choices for each of these column names, but later you can specify which names you are using so these are not required.
 
 ## Linkage disequilibrium reference
-Linkage disequilibrium (LD) reference panels are used to estimate LD correlations between SNPs in gene-specific sets. We have pre-computed these correlations for each gene (-/+50Kb SNP windows around hg19 start/end) for approximately 18,000 genes using the 1000 Genomes Phase 3 reference panels for EUR, AFR, EAS, SAS, and AMR populations. They can be called like this after loading the `gent` R package: `data(hg19geneposEUR)` for EUR, `data(hg19geneposAFR)` for AFR, etc. But note you don't have to do this. The `gent` functions will do it for you perform a genome-wide analysis.
-
-These objects are population-specific R lists and have the following structure:
-```
-str(hg19geneposEUR)
-$chr1
- $OR4F5
- $SAMD11
- ...
-$chr2
- $FAM110C
- $NAGK
- ...
-...
-```
+Linkage disequilibrium (LD) reference panels are used to estimate LD correlations between SNPs in gene-specific sets. We have pre-computed these correlations for each gene (-/+50Kb SNP windows around hg19 start/end) for approximately 18,000 genes using the 1000 Genomes Phase 3 reference panels for EUR, AFR, EAS, SAS, and AMR populations. They are loaded internally by the `gent` R package after downloading them using the `LD.fetch` utility [here](https://github.com/noahlorinczcomi/gent/LD/fetch). Go to our [Using the LD Matrix](https://github.com/noahlorinczcomi/gent/wiki/Using-the-LD-Matrix) page for more information.
 
 # GenT Analysis
 We can now apply gene-based association testing genome-wide.
@@ -41,6 +27,9 @@ We can now apply gene-based association testing genome-wide.
 library(gent)
 library(dplyr)
 ad_gwas=data.table::fread('Kunkle_etal_Stage1_results.txt') # Alzheimer's disease GWAS
+
+# calculate SNP Z-scores
+ad_gwas=ad_gwas %>% mutate(z=Beta/SE)
 
 # Genome-wide gene-based association testing (GenT)
 ad_result=gent_genomewide(
@@ -52,15 +41,41 @@ ad_result=gent_genomewide(
     chromosome='Chromosome',       # column name of chromosome in ad_gwas
     position='Position',           # column name of SNP base pair position (hg19) in ad_gwas
     effect_allele='Effect_allele', # column name of SNP effect allele in ad_gwas
-    z=NULL,                        # Z-statistic column is not present in ad_gwas so set NULL
-    beta='Beta',                   # column name of estimated effect size of SNP in ad_gwas
-    se='SE',                       # column name of standard error corresponding to estimated effect size of SNP in ad_gwas
+    z='z',                         # Z-statistic column is not present in ad_gwas so set NULL
     verbose=TRUE)                  # TRUE indicates that progress should be printed to the console
 ```
+
 The output data frame looks like this:
 ```
-head(ad_result)
+str(ad_result)
+tibble [43 × 12] (S3: tbl_df/tbl/data.frame)
+ $ pval        : num [1:43] 0.209 0.252 0.372 0.192 0.248 ...
+ $ shape       : num [1:43] 3.7 4.21 3.27 3.61 4.2 ...
+ $ rate        : num [1:43] 0.0111 0.0105 0.0101 0.0094 0.0107 ...
+ $ mu_h0       : int [1:43] 333 400 323 384 393 374 351 423 456 292 ...
+ $ sigma2_h0   : num [1:43] 30009 37977 31903 40872 36737 ...
+ $ gene        : chr [1:43] "ACAP3" "AGRN" "ANKRD65" "ATAD3A" ...
+ $ m           : int [1:43] 333 400 323 384 393 374 351 423 456 292 ...
+ $ chr         : num [1:43] 1 1 1 1 1 1 1 1 1 1 ...
+ $ gene_start  : num [1:43] 1227756 955503 1353800 1447531 1407143 ...
+ $ window_start: num [1:43] 1177756 905503 1303800 1397531 1357143 ...
+ $ gene_end    : num [1:43] 1244989 991496 1357149 1470067 1433228 ...
+ $ window_end  : num [1:43] 1294989 1041496 1407149 1520067 1483228 ...
 ```
+
+The results mean this:
+* `pval`: P-value testing the gene-based null hypothesis
+* `shape`: Shape parameter of the Gamma null distribution
+* `rate`: Rate parameter of the Gamma null distribution
+* `mu_h0`: Expected value of the gene-based test statistic under the null hypothesis
+* `sigma2_h0`: Variance of the gene-based test statistic under the null hypothesis
+* `gene`: Gene symbol
+* `m`: Number of SNPs tested in gene-specific set
+* `chr`: Chromosome of gene
+* `gene_start`: Start position of gene (Ensembl hg19)
+* `window_start`: Start position of window in which SNPs were captured for this gene (hg19)
+* `gene_end`: End position of gene (Ensembl hg19)
+* `window_end`: End position of window in which SNPs were captured for this gene (hg19)
 
 # Plotting
 You can create genome-wide plots of the results using built-in Manhattan (`gent_manhattan()`) and quantile-quantile (`gent_qq()`) plot functions. These return `ggplot` objects which can be further manipulated after you create them.
