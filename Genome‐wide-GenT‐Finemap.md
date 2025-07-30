@@ -51,35 +51,64 @@ Fine-mapping is performed at loci defined by you. You define (a) the minimum P-v
 
 These loci are centered around the gene with the smallest gene-based association test P-value. These genes are identified using the internal 'gene_clump()' function, which is analogous to the PLINK `--clump` procedure (see [PLINK clumping](https://zzz.bwh.harvard.edu/plink/clump.shtml)).
 
-Here is how to perform fine-mapping of GenT gene-based association test statistics in all loci having a gene-based P-value less than 0.05/12,727 that are 2,000Kb (2Mb) wide.
+### Using pre-defined loci
+Here is an example showing how you can perform fine-mapping around the *CR1* and *MYCL* genes:
 ```
 finemapping_results=gent_finemap_genomewide(
-  gent_results,
-  ld_population='EUR',
-  pval_threshold=0.05/12727,
-  window_kb_width=2000)
+    gent_results=gent_results,      # output of gent_genomewide(), mugent_genomewide(), or xgent_genomewide()
+    ld_population='EUR',            # LD population, one of 'EUR', 'AFR', 'EAS', 'SAS', or 'AMR
+    gwas_n=50000,                   # GWAS sample size
+    index_genes=c('CR1','MYCL'),    # genes defining loci in which gene-level fine-mapping will be performed
+    window_kb_width=2000,           # size of locus windows (kilobases) in which gene-level fine-mapping will be performed
+    verbose=TRUE)                   # if TRUE, messages will be printed to the console
 ```
 
+### Finding test loci
+Here is an example showing how you can perform fine-mapping by first identifying significant loci from the data:
+```
+finemapping_results=gent_finemap_genomewide(
+    gent_results=gent_results,      # output of gent_genomewide(), mugent_genomewide(), or xgent_genomewide()
+    ld_population='EUR',            # LD population, one of 'EUR', 'AFR', 'EAS', 'SAS', or 'AMR
+    gwas_n=50000,                   # GWAS sample size
+    index_genes=NULL,               # if NULL, will find loci automatically for fine-mapping
+    clump_p=0.05/12727,             # clumping P-value threshold for significance. Only loci with P<this threshold may be fine-mapped
+    clump_r2=0.01,                  # genes whose squared correlation is below this threshold are considered statistically independent
+    window_kb_width=2000,           # size of locus windows (kilobases) in which gene-level fine-mapping will be performed
+    verbose=TRUE)                   # if TRUE, messages will be printed to the console
+```
+
+## Output
 The output looks like this:
 ```
-
+str(finemapping_results)
+tibble [49 × 9] (S3: tbl_df/tbl/data.frame)
+ $ gene            : chr [1:49] "C1orf116" "C4BPA" "C4BPB" "CD34" ...
+ $ locus_index_gene: chr [1:49] "CR1" "CR1" "CR1" "CR1" ...
+ $ chr             : num [1:49] 1 1 1 1 1 1 1 1 1 1 ...
+ $ gene_start      : num [1:49] 2.07e+08 2.07e+08 2.07e+08 2.08e+08 2.08e+08 ...
+ $ finemapping_pip : num [1:49] 2.44e-05 1.40e-05 1.52e-05 3.58e-05 1.00 ...
+ $ finemapping_CS  : int [1:49] NA NA NA NA 5 NA 1 5 4 NA ...
 ```
-
-Which you can plot like this:
-```
-plot_finemaps(finemapping_results)
-```
-
+The meaning of the output is this
+* `gene`: Gene symbol
+* `locus_index_gene`: The gene indexing the locus which was fine-mapped (this gene is at the center of the fine-mapped locus)
+* `chr`: Chromosome location
+* `gene_start`: Start position of gene using Ensembl hg19
+* `finemapping_pip`: SuSiE posterior inclusion probability (PIP)
+* `finemapping_CS`: SuSiE credible set (NA if not in any credible set; set numbering is arbitrary)
 
 ## TL;DR
 ```
+# assumes gent_results is the output of gent_genomewide(), mugent_genomewide(), or xgent_genomewide()
 finemapping_results=gent_finemap_genomewide(
-  gent_results,
-  ld_population='EUR',
-  pval_threshold=0.05/12727,
-  window_kb_width=2000)
-
-plot_finemaps(finemapping_results)
+    gent_results=gent_results,      # output of gent_genomewide(), mugent_genomewide(), or xgent_genomewide()
+    ld_population='EUR',            # LD population, one of 'EUR', 'AFR', 'EAS', 'SAS', or 'AMR
+    gwas_n=50000,                   # GWAS sample size
+    index_genes=NULL,               # if NULL, will find loci automatically for fine-mapping
+    clump_p=0.05/12727,             # clumping P-value threshold for significance. Only loci with P<this threshold may be fine-mapped
+    clump_r2=0.01,                  # genes whose squared correlation is below this threshold are considered statistically independent
+    window_kb_width=2000,           # size of locus windows (kilobases) in which gene-level fine-mapping will be performed
+    verbose=TRUE)                   # if TRUE, messages will be printed to the console
 ```
 
 
