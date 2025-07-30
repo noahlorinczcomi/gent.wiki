@@ -2,7 +2,9 @@
 
 We describe how gene-based test statistics can be fine-mapped in a large locus to identify putative driver/'causal' genes. 
 
-This analysis uses the `gent_finemap_genomewide()` function. It works by internally following these steps:
+This can either be done [genome-wide](https://github.com/noahlorinczcomi/gent/wiki/Genome%E2%80%90wide-GenT%E2%80%90Finemap/_edit#finding-test-loci) or for a [set of specific genes](https://github.com/noahlorinczcomi/gent/wiki/Genome%E2%80%90wide-GenT%E2%80%90Finemap/_edit#using-pre-defined-loci) you want to test. In either case, it is helpful to first have performed genome-wide testing with either `gent_genomewide()`, `mugent_genomewide()`, or `xgent_genomewide()`, and so we assume here that you have done that.
+
+This analysis uses the `gent_finemap()` function. It works by internally following these steps:
 1) Input the entire set of genome-wide GenT or xGenT results
 2) Define distinct loci in which a gene-level association is observed
 3) Perform fine-mapping in each locus
@@ -37,7 +39,7 @@ Fine-mapping procedures perform variable selection using a matrix of covariances
 
 We provide this matrix of correlations for approximately 18,000 genes for European (EUR), African (AFR), East and South Asian (EAS and SAS), and Admixed American (AMR) populations from the 1000 Genomes Phase 3 reference panel.
 
-These correlation matrices are loaded internally by the `gent_finemap_genomewide()` function, but you can also load them like this:
+These correlation matrices are loaded internally by the `gent_finemap()` function, but you can also load them like this:
 ```
 data(EURGenTStatLD) # European population
 data(AFRGenTStatLD) # African population
@@ -54,7 +56,7 @@ These loci are centered around the gene with the smallest gene-based association
 ### Using pre-defined loci
 Here is an example showing how you can perform fine-mapping around the *CR1* and *MYCL* genes:
 ```
-finemapping_results=gent_finemap_genomewide(
+finemapping_results=gent_finemap(
     gent_results=gent_results,      # output of gent_genomewide(), mugent_genomewide(), or xgent_genomewide()
     ld_population='EUR',            # LD population, one of 'EUR', 'AFR', 'EAS', 'SAS', or 'AMR
     gwas_n=50000,                   # GWAS sample size
@@ -66,7 +68,7 @@ finemapping_results=gent_finemap_genomewide(
 ### Finding test loci
 Here is an example showing how you can perform fine-mapping by first identifying significant loci from the data:
 ```
-finemapping_results=gent_finemap_genomewide(
+finemapping_results=gent_finemap(
     gent_results=gent_results,      # output of gent_genomewide(), mugent_genomewide(), or xgent_genomewide()
     ld_population='EUR',            # LD population, one of 'EUR', 'AFR', 'EAS', 'SAS', or 'AMR
     gwas_n=50000,                   # GWAS sample size
@@ -100,7 +102,7 @@ The meaning of the output is this
 ## TL;DR
 ```
 # assumes gent_results is the output of gent_genomewide(), mugent_genomewide(), or xgent_genomewide()
-finemapping_results=gent_finemap_genomewide(
+finemapping_results=gent_finemap(
     gent_results=gent_results,      # output of gent_genomewide(), mugent_genomewide(), or xgent_genomewide()
     ld_population='EUR',            # LD population, one of 'EUR', 'AFR', 'EAS', 'SAS', or 'AMR
     gwas_n=50000,                   # GWAS sample size
