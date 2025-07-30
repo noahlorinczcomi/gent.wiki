@@ -27,14 +27,18 @@ The GWAS summary statistics from both populations must at least have these colum
 We have added good choices for each of these column names, but later you can specify which names you are using so these are not required.
 
 ## Linkage disequilibrium reference
-Linkage disequilibrium (LD) reference panels are used to estimate LD correlations between SNPs in gene-specific sets. We have pre-computed these correlations for each gene (-/+50Kb SNP windows around hg19 start/end) for approximately 18,000 genes using the 1000 Genomes Phase 3 reference panels for EUR, AFR, EAS, SAS, and AMR populations. They are loaded internally by the `gent` R package after downloading them using the `LD.fetch` utility [here](https://github.com/noahlorinczcomi/gent/LD/fetch). Go to our [Using the LD Matrix](https://github.com/noahlorinczcomi/gent/wiki/Using-the-LD-Matrix) page for more information.
+Linkage disequilibrium (LD) reference panels are used to estimate LD correlations between SNPs in gene-specific sets. We have pre-computed these correlations for each gene (-/+50Kb SNP windows around hg19 start/end) for approximately 18,000 genes using the 1000 Genomes Phase 3 reference panels for EUR, AFR, EAS, SAS, and AMR populations. 
+
+They are loaded internally by the `gent` R package after downloading them using the `LD.fetch` utility [here](https://github.com/noahlorinczcomi/gent/LD/fetch). Go to our [Using the LD Matrix](https://github.com/noahlorinczcomi/gent/wiki/Using-the-LD-Matrix) page for more information.
+
+The analysis code below assumes that you have executed `LD.fetch` in the `/ld_directory` directory.
 
 # MuGenT Analysis
 We can now apply gene-based association testing genome-wide. Unlike GenT, MuGenT requires specifying multiple GWAS summary statistics and multiple LD reference populations. (Note that this function can also be used for a multi-trait analysis in a single population, though we don't discuss that here).
 ```R
-library(data.table)
 library(gent)
 library(dplyr)
+
 # load full GWAS summary statistics for European (eur_gwas) and African (afr_gwas) populations
 eur_gwas=fread('HOSPITALIZED_vs_POPULATION_EUR.tsv.gz') # European COVID GWAS
 afr_gwas=fread('HOSPITALIZED_vs_POPULATION_AFR.tsv.gz') # African COVID GWAS
