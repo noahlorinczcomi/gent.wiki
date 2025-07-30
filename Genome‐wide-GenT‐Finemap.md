@@ -1,4 +1,4 @@
-[**Jump to TL;DR**]()
+[**Jump to TL;DR**](https://github.com/noahlorinczcomi/gent/wiki/Genome%E2%80%90wide-GenT%E2%80%90Finemap/_edit#tldr)
 
 We describe how gene-based test statistics can be fine-mapped in a large locus to identify putative driver/'causal' genes. 
 
@@ -47,15 +47,39 @@ data(AMRGenTStatLD) # Admixed American population
 ```
 
 ## Performing Fine-mapping
-Fine-mapping is performed at loci defined by you. You define (a) the minimum P-value threshold (`pval_threshold`) for considering a locus eligible for fine-mapping and (b) the window size defining the width of the locus (`window_kb_width`). 
+Fine-mapping is performed at loci defined by you. You define (a) the minimum P-value threshold (`pval_threshold`) for considering a locus eligible for fine-mapping and (b) the window size defining the width of the locus (`window_kb_width`)
 
 These loci are centered around the gene with the smallest gene-based association test P-value. These genes are identified using the internal 'gene_clump()' function, which is analogous to the PLINK `--clump` procedure (see [PLINK clumping](https://zzz.bwh.harvard.edu/plink/clump.shtml)).
 
 Here is how to perform fine-mapping of GenT gene-based association test statistics in all loci having a gene-based P-value less than 0.05/12,727 that are 2,000Kb (2Mb) wide.
 ```
+finemapping_results=gent_finemap_genomewide(
+  gent_results,
+  ld_population='EUR',
+  pval_threshold=0.05/12727,
+  window_kb_width=2000)
+```
+
+The output looks like this:
+```
 
 ```
 
+Which you can plot like this:
+```
+plot_finemaps(finemapping_results)
+```
 
+
+## TL;DR
+```
+finemapping_results=gent_finemap_genomewide(
+  gent_results,
+  ld_population='EUR',
+  pval_threshold=0.05/12727,
+  window_kb_width=2000)
+
+plot_finemaps(finemapping_results)
+```
 
 
