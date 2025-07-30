@@ -18,8 +18,11 @@ The GWAS summary statistics must at least have these columns:
 
 We have added good choices for each of these column names, but later you can specify which names you are using so these are not required.
 
-## Linkage disequilibrium reference
-Linkage disequilibrium (LD) reference panels are used to estimate LD correlations between SNPs in gene-specific sets. We have pre-computed these correlations for each gene (-/+50Kb SNP windows around hg19 start/end) for approximately 18,000 genes using the 1000 Genomes Phase 3 reference panels for EUR, AFR, EAS, SAS, and AMR populations. They are loaded internally by the `gent` R package after downloading them using the `LD.fetch` utility [here](https://github.com/noahlorinczcomi/gent/LD/fetch). Go to our [Using the LD Matrix](https://github.com/noahlorinczcomi/gent/wiki/Using-the-LD-Matrix) page for more information.
+Linkage disequilibrium (LD) reference panels are used to estimate LD correlations between SNPs in gene-specific sets. We have pre-computed these correlations for each gene (-/+50Kb SNP windows around hg19 start/end) for approximately 18,000 genes using the 1000 Genomes Phase 3 reference panels for EUR, AFR, EAS, SAS, and AMR populations. 
+
+They are loaded internally by the `gent` R package after downloading them using the `LD.fetch` utility [here](https://github.com/noahlorinczcomi/gent/LD/fetch). Go to our [Using the LD Matrix](https://github.com/noahlorinczcomi/gent/wiki/Using-the-LD-Matrix) page for more information.
+
+The analysis code below assumes that you have executed `LD.fetch` in the `/ld_directory` directory.
 
 # GenT Analysis
 We can now apply gene-based association testing genome-wide.
