@@ -40,7 +40,6 @@ We can now apply gene-based association testing genome-wide.
 ```R
 library(gent)
 library(dplyr)
-setwd('data')
 ad_gwas=data.table::fread('Kunkle_etal_Stage1_results.txt') # Alzheimer's disease GWAS
 
 # Genome-wide gene-based association testing (GenT)
