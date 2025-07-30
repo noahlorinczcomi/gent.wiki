@@ -1,3 +1,5 @@
+[**Jump to TL;DR**]()
+
 We describe how gene-based test statistics can be fine-mapped in a large locus to identify putative driver/'causal' genes. 
 
 This analysis uses the `gent_finemap_genomewide()` function. It works by internally following these steps:
@@ -8,10 +10,52 @@ This analysis uses the `gent_finemap_genomewide()` function. It works by interna
 
 Fine-mapping is performed using the Sum of Single Effects (SuSiE) [R package](https://github.com/stephenslab/susieR). The input correlation matrix is loaded internally after the user specifies the ancestral population in which the GWAS was performed.
 
+## Input data
+### Genome-wide gene-based test statistics
 Let `gent_results` represent the genome-wide results obtained after running, for example, the genome-wide GenT analysis on the [Genome-wide GenT Wiki page](https://github.com/noahlorinczcomi/gent/wiki/Genome%E2%80%90wide-GenT).
 
 Therefore, the input data should looks this:
 ```
+str(gent_results)
+tibble [43 × 12] (S3: tbl_df/tbl/data.frame)
+ $ pval        : num [1:43] 0.209 0.252 0.372 0.192 0.248 ...
+ $ shape       : num [1:43] 3.7 4.21 3.27 3.61 4.2 ...
+ $ rate        : num [1:43] 0.0111 0.0105 0.0101 0.0094 0.0107 ...
+ $ mu_h0       : int [1:43] 333 400 323 384 393 374 351 423 456 292 ...
+ $ sigma2_h0   : num [1:43] 30009 37977 31903 40872 36737 ...
+ $ gene        : chr [1:43] "ACAP3" "AGRN" "ANKRD65" "ATAD3A" ...
+ $ m           : int [1:43] 333 400 323 384 393 374 351 423 456 292 ...
+ $ chr         : num [1:43] 1 1 1 1 1 1 1 1 1 1 ...
+ $ gene_start  : num [1:43] 1227756 955503 1353800 1447531 1407143 ...
+ $ window_start: num [1:43] 1177756 905503 1303800 1397531 1357143 ...
+ $ gene_end    : num [1:43] 1244989 991496 1357149 1470067 1433228 ...
+ $ window_end  : num [1:43] 1294989 1041496 1407149 1520067 1483228 ...
+```
+
+### Matrix of correlations between gene-based test statistics
+Fine-mapping procedures perform variable selection using a matrix of covariances between observations. When observations are gene-based association test statistics from different genes, we need the matrix of covariances between those test statistics. Lorincz-Comi et al. (2025) showed that the correlation between gene-based test statistics is proportional to the LD shared by SNPs in each gene-specific set. 
+
+We provide this matrix of correlations for approximately 18,000 genes for European (EUR), African (AFR), East and South Asian (EAS and SAS), and Admixed American (AMR) populations from the 1000 Genomes Phase 3 reference panel.
+
+These correlation matrices are loaded internally by the `gent_finemap_genomewide()` function, but you can also load them like this:
+```
+data(EURGenTStatLD) # European population
+data(AFRGenTStatLD) # African population
+data(EASGenTStatLD) # East Asian population
+data(SASGenTStatLD) # South Asian population
+data(AMRGenTStatLD) # Admixed American population
+```
+
+## Performing Fine-mapping
+Fine-mapping is performed at loci defined by you. You define (a) the minimum P-value threshold (`pval_threshold`) for considering a locus eligible for fine-mapping and (b) the window size defining the width of the locus (`window_kb_width`). 
+
+These loci are centered around the gene with the smallest gene-based association test P-value. These genes are identified using the internal 'gene_clump()' function, which is analogous to the PLINK `--clump` procedure (see [PLINK clumping](https://zzz.bwh.harvard.edu/plink/clump.shtml)).
+
+Here is how to perform fine-mapping of GenT gene-based association test statistics in all loci having a gene-based P-value less than 0.05/12,727 that are 2,000Kb (2Mb) wide.
+```
 
 ```
+
+
+
 
