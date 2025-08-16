@@ -1,4 +1,4 @@
-[**Jump to TL;DR**](https://github.com/noahlorinczcomi/gent/wiki/Genome%E2%80%90wide-GenT%E2%80%90Finemap/_edit#tldr)
+[**TL;DR**](https://github.com/noahlorinczcomi/gent/wiki/Genome%E2%80%90wide-GenT%E2%80%90Finemap/_edit#tldr)
 
 We describe how gene-based test statistics can be fine-mapped in a large locus to identify putative driver/'causal' genes. 
 
