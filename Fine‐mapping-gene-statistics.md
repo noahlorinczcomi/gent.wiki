@@ -35,11 +35,13 @@ tibble [43 × 12] (S3: tbl_df/tbl/data.frame)
 ```
 
 ### Matrix of correlations between gene-based test statistics
-Fine-mapping procedures perform variable selection using a matrix of covariances between observations. When observations are gene-based association test statistics from different genes, we need the matrix of covariances between those test statistics. Lorincz-Comi et al. (2025) showed that the correlation between gene-based test statistics is proportional to the LD shared by SNPs in each gene-specific set. 
+Fine-mapping procedures perform variable selection using a matrix of covariances between observations. When observations are gene-based association test statistics from different genes, we need the matrix of covariances between those test statistics. [Lorincz-Comi et al. (2025) ](https://dx.doi.org/10.2139/ssrn.5080346)showed that the correlation between gene-based test statistics is proportional to the LD shared by SNPs in each gene-specific set. 
 
-We provide this matrix of correlations for approximately 18,000 genes for European (EUR), African (AFR), East and South Asian (EAS and SAS), and Admixed American (AMR) populations from the 1000 Genomes Phase 3 reference panel.
+We provide this matrix of correlations for approximately 18,000 genes for European (EUR), African (AFR), East and South Asian (EAS and SAS), and Admixed American (AMR) populations from the [1000 Genomes Phase 3 reference panel](https://www.internationalgenome.org/category/phase-3/). SNPs within -/+50Kb windows around the [Ensembl](https://useast.ensembl.org/biomart/martview) hg19 gene start/end positions were assigned to gene-specific sets. 
 
-These correlation matrices are loaded internally by the `gent_finemap()` function, but you can also load them like this:
+This matrix was calculated using the method defined in the [GenT preprint](https://dx.doi.org/10.2139/ssrn.5080346) and [BPACT preprint](https://doi.org/10.1101/2025.03.17.25324106).
+
+`gent_finemap()` internally loads this correlation matrix automatically, but you can also load them yourself like this:
 ```
 data(EURGenTStatLD) # European population
 data(AFRGenTStatLD) # African population
@@ -49,9 +51,7 @@ data(AMRGenTStatLD) # Admixed American population
 ```
 
 ## Performing Fine-mapping
-Fine-mapping is performed at loci defined by you. You define (a) the minimum P-value threshold (`pval_threshold`) for considering a locus eligible for fine-mapping and (b) the window size defining the width of the locus (`window_kb_width`)
-
-These loci are centered around the gene with the smallest gene-based association test P-value. These genes are identified using the internal 'gene_clump()' function, which is analogous to the PLINK `--clump` procedure (see [PLINK clumping](https://zzz.bwh.harvard.edu/plink/clump.shtml)).
+Fine-mapping is only performed in certain loci. You can either [(a)](https://github.com/noahlorinczcomi/gent/wiki/Fine%E2%80%90mapping-gene-statistics/_edit#using-pre-defined-loci) define the genes which you want to index these loci, or [(b)](https://github.com/noahlorinczcomi/gent/wiki/Fine%E2%80%90mapping-gene-statistics/_edit#finding-test-loci) define loci in a data-driven way.
 
 ### Using pre-defined loci
 Here is an example showing how you can perform fine-mapping around the *CR1* and *MYCL* genes:
@@ -65,7 +65,7 @@ finemapping_results=gent_finemap(
     verbose=TRUE)                   # if TRUE, messages will be printed to the console
 ```
 
-### Finding test loci
+### Finding test loci from the data
 Here is an example showing how you can perform fine-mapping by first identifying significant loci from the data:
 ```
 finemapping_results=gent_finemap(
@@ -78,6 +78,8 @@ finemapping_results=gent_finemap(
     window_kb_width=2000,           # size of locus windows (kilobases) in which gene-level fine-mapping will be performed
     verbose=TRUE)                   # if TRUE, messages will be printed to the console
 ```
+
+These loci are centered around the gene with the smallest gene-based association test P-value. These genes are identified using the internal 'gene_clump()' function, which is analogous to the PLINK `--clump` procedure (see [PLINK clumping](https://zzz.bwh.harvard.edu/plink/clump.shtml)).
 
 ## Output
 The output looks like this:
@@ -93,7 +95,7 @@ tibble [49 × 9] (S3: tbl_df/tbl/data.frame)
 ```
 The meaning of the output is this
 * `gene`: Gene symbol
-* `locus_index_gene`: The gene indexing the locus which was fine-mapped (this gene is at the center of the fine-mapped locus)
+* `locus_index_gene`: This gene is at the center of the fine-mapped locus and was either the most significant gene or was set by you
 * `chr`: Chromosome location
 * `gene_start`: Start position of gene using Ensembl hg19
 * `finemapping_pip`: SuSiE posterior inclusion probability (PIP)
