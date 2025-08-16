@@ -5,22 +5,22 @@ For example, in an LD reference set with PLINK-formatted `.bim`, `.fam`, and `.b
 
 A pseudo example of how to do this in R is the following:
 ```
-library(data.table)
 library(dplyr)
-bim=fread('EUR.bim') %>% select(rsid=V2, A1=V5)            # assumes standard format of .bim files
-gwas=fread('data.txt.gz') %>% left_join(bim, by='rsid')    # assumes gwas$rsID column exists
-gwas=gwas %>% mutate(z=ifelse(effect_allele==A1, z, -z))   # assumes gwas$effect_allele column exists
+bim=data.table::fread('EUR.bim') %>% select(rsid=V2, A1=V5)            # assumes standard format of .bim files
+gwas=data.table::fread('data.txt.gz') %>% left_join(bim, by='rsid')    # assumes gwas$rsID column exists
+gwas=gwas %>% mutate(z=ifelse(effect_allele==A1, z, -z))               # assumes gwas$effect_allele column exists
 ```
 
 ## Downloading pre-computed LD
 We pre-computed LD matrices between all SNPs within -/+50Kb of gene start and end positions. Gene start and end positions were determined using Ensembl's [Biomart tool](https://useast.ensembl.org/info/data/biomart/index.html). LD was calculated using the [1000 Genomes Phase 3 reference](https://www.internationalgenome.org/category/phase-3/) for European (EUR), African (AFR), East and South Asian (EAS and SAS), and Admixed American (AMR) populations.
 
-You can download our pre-computed LD matrices by running the following in a UNIX environment (e.g., on an HPC):
+You can download our pre-computed LD matrices by running the following in a UNIX environment (e.g., on an HPC) for `EUR`, `AFR`, `EAS`, `SAS`, `AMR`, or `ALL` populations like this:
 ```
-./LD.fetch
+./LD.fetch EUR ld_matrices
+./LD.fetch AFR ld_matrices
 ```
 
-In the current working directory, this command will download the folders with this nested format: `POPULATION > CHROMOSOME > GENE.Rds`. A header of these folders is the following:
+This will create the `ld_matrices/EUR/chr{1-22}` and `ld_matrices/AFR/chr{1-22}` directories which have this structure:
 ```
 /EUR
  |- chr1
@@ -43,26 +43,23 @@ In the current working directory, this command will download the folders with th
    |- SH3YL1.Rds
    |- ...
  |- ...
-
-...
 ```
 
-In this structure ... 
-- Each population has its own folder
-  - Each population's folder has one folder for each chromosome (1-22)
-    - Each chromosome's folder has one file for each gene
-      - Each gene's file is an LD matrix.
+`chr1` indicates chromosome 1, `chr2` indicates chromosome 2, and so on.
 
-Each LD matrix is a `sparseMatrix` object in R.
+Each LD matrix (e.g., `SH3YL1.Rds`) is a `sparseMatrix` object in R.
+
+*NOTE*: You can download LD matrices for all populations at once using `./LD.fetch ALL ld_matrices`. This will create the `ld_matrices/{EUR/AFR/EAS/SAS/AMR}/chr{1-22}` directories.
 
 ## Using pre-computed LD in the `gent` R package
-We showed in the genome-wide Wiki pages for [GenT](https://github.com/noahlorinczcomi/gent/wiki/Genome%E2%80%90wide-GenT), [MuGenT](https://github.com/noahlorinczcomi/gent/wiki/Genome%E2%80%90wide-MuGenT-&--post%E2%80%90hoc-tests), and [xGenT](https://github.com/noahlorinczcomi/gent/wiki/Genome%E2%80%90wide-xGenT) that the genome-wide functions `gent_genomewide()`, `mugent_genomewide()`, and `xgent_genomewide()` accept the `ld_directory` argument. This is where you provide the directory in which you executed `./LD.fetch`. This lets these functions load the LD matrices.
+We showed in the genome-wide Wiki pages for [GenT](https://github.com/noahlorinczcomi/gent/wiki/Genome%E2%80%90wide-GenT), [MuGenT](https://github.com/noahlorinczcomi/gent/wiki/Genome%E2%80%90wide-MuGenT-&--post%E2%80%90hoc-tests), and [xGenT](https://github.com/noahlorinczcomi/gent/wiki/Genome%E2%80%90wide-xGenT) that the genome-wide functions `gent_genomewide()`, `mugent_genomewide()`, and `xgent_genomewide()` accept the `ld_directory` argument. This is where you provide the directory in which LD matrices get stored by `LD.fetch`, i.e., the second argument to `LD.fetch`.
 
 An here is a fuller example:
 ```
 # HPC
-mkdir ld_directory
-cd ld_directory ./LD.fetch
+wget https://raw.githubusercontent.com/noahlorinczcomi/gent/refs/heads/main/LD.fetch
+chmod +x LD.fetch
+./LD.fetch EUR ld_matrices
 
 # R
 library(gent)
@@ -71,7 +68,7 @@ ad_gwas=data.table::fread('Kunkle_etal_Stage1_results.txt') # Alzheimer's diseas
 ad_result=gent_genomewide(
     gwas=ad_gwas,                  # full GWAS summary statistics
     ld_population='EUR',           # population of the LD reference to use. must match your GWAS population
-    ld_directory='ld_directory',   # directory in which you executed LD.fetch
+    ld_directory='ld_matrices',    # directory in which LD matrices were saved (second argument to LD.fetch)
     KbWindow=50,                   # Kb window size. SNPs which are within this window will be tested in gene-specific sets
     snp='MarkerName',              # column name of unique SNP identifier in ad_gwas
     chromosome='Chromosome',       # column name of chromosome in ad_gwas
@@ -93,24 +90,25 @@ module load plink/1.90
 
 Now in R on the HPC, run:
 ```
-# this R function using PLINK in the console
+# this R function using PLINK in the background
 get_ld=function(rsids, ld_reference, writeable_directory=getwd()) {
   setwd(writeable_directory)
   write.table(rsids, 'temp.txt', row.names=FALSE, quote=FALSE, col.names=FALSE)
   cmd=paste0('plink --bfile ',ld_reference,' --extract temp.txt --r square --out temp')
   oo=system(cmd, intern=TRUE)
+  oo=system('rm temp.txt', intern=TRUE)
   ld=as.matrix(fread('temp.ld'))
   rownames(ld)=colnames(ld)=rsids
   return(ld)
 }
 
-# load AD GWAS (has columns MarkerName, Chromosome, Position, Effect_allele, Beta, Se)
+# load AD GWAS (has columns MarkerName, Chromosome, Position, Effect_allele, Beta, SE)
 library(dplyr)
 ad_gwas=data.table::fread('Kunkle_etal_Stage1_results.txt') # Alzheimer's disease GWAS
 
 # load .bim file from LD reference
 ld_reference='~/reference_panels/1kg.v3/EUR.bim'
-bimfile=fread(paste0(ld_reference,'.bim')) %>% select(Chromosome=V1, MarkerName=V2, A1=V5)
+bimfile=data.table::fread(paste0(ld_reference,'.bim')) %>% select(Chromosome=V1, MarkerName=V2, A1=V5)
 
 # 1) subset to SYK locus (-/+50 Kb window; Ensembl, hg19)
 # 2) harmonize dosage alleles in GWAS and .bim file
@@ -119,9 +117,8 @@ ad_syk=ad_gwas %>%
     filter(Chromosome==9, data.table::between(Position, 93514069, 93710831)) %>%
     # this will subset the AD GWAS to just SNPs in the LD reference, which is a necessary step.
     inner_join(bimfile %>% filter(Chromosome==9) %>% select(-Chromosome), by='MarkerName') %>%
-    mutate(z=Beta/SE,
-           z=ifelse(Effect_allele==A1, z, -z)) %>%
-    # PLINK v1.9 will return LD for SNPs in base pair position-ascending order, so be sure to sort by position first
+    mutate(z=ifelse(Effect_allele==A1, Beta/SE, -Beta/SE)) %>%
+    # PLINK v1.9 will return LD for SNPs in base pair position-ascending order, so be sure to sort by position first here
     arrange(Position)
 
 # extract LD for these SNPs
@@ -138,22 +135,18 @@ rs10993666  0.9966760 -0.0856935  0.9966760  1.0000000 -0.359707
 rs1172936  -0.3620130  0.3721880 -0.3620130 -0.3597070  1.000000
 ```
 
-You can see from this code that it can be implemented within a `for()` loop in R after `ad_gwas`, `bimfile`, and `ld_reference` are defined and the GWAS (`ad_gwas`) and .bim files (`bimfile`) are allele-harmonized. This is essentially what the `gent_genomewide()`, `mugent_genomewide()`, and `xgent_genomewide()` functions in in the `gent` R package.
+You can see from this code that it can be implemented within a `for()` loop in R after `ad_gwas`, `bimfile`, and `ld_reference` are defined and the GWAS (`ad_gwas`) and .bim files (`bimfile`) are allele-harmonized. We followed these steps to pre-compute LD matrices which can be downloaded using the `LD.fetch` utility [here](https://raw.githubusercontent.com/noahlorinczcomi/gent/refs/heads/main/LD.fetch).
 
-Example pseudo code implementing this type of looping is the following:
+Example algorithm that computes LD matrices for a large set of genes:
 1) Load GWAS summary statistics (name `gwas_data`)
 2) Load .bim file from the LD reference panel (name `bimfile`)
 3) Subset `gwas_data` to just SNPs in `bimfile`
-4) Ensure dosage alleles in `gwas_data` match dosage alleles in `bimfile`
+4) Ensure effect alleles in `gwas_data` match dosage alleles in `bimfile`
 6) Load dataset of gene positions (e.g., run `data(EnsemblHg19GenePos)` after loading the `gent` R package)
 7) For each gene ...
-  a) Compute LD matrix
+  a) Compute LD matrix using `get_ld()` defined above
   b) Perform gene-based association testing (e.g., `gent()`)
   c) Save results
 8) End
 
-Note that looping over genes directly may not be the most computationally efficient for your analysis. You may want to loop over chromosomes first, then genes within each chromosome. Speedups come from having to extract data from chromosome-specific data sets instead of full genome-wide data sets.
-
-
-
-
+Note that looping over genes directly may not be the most computationally efficient for your analysis. You may want to loop over chromosomes first, then over genes within each chromosome. Speedups come from having to extract data from smaller chromosome-specific data sets instead of larger genome-wide data sets.
