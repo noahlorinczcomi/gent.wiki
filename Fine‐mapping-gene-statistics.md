@@ -57,7 +57,7 @@ Fine-mapping is only performed in certain loci. You can either [(a)](https://git
 Here is an example showing how you can perform fine-mapping around the *CR1* and *MYCL* genes:
 ```
 finemapping_results=gent_finemap(
-    gent_results=gent_results,      # output of gent_genomewide(), mugent_genomewide(), or xgent_genomewide()
+    gent_results=gent_results,      # output of gent_genomewide(), mugent_genomewide()$MuGenT, or xgent_genomewide()
     ld_population='EUR',            # LD population, one of 'EUR', 'AFR', 'EAS', 'SAS', or 'AMR
     gwas_n=50000,                   # GWAS sample size
     index_genes=c('CR1','MYCL'),    # genes defining loci in which gene-level fine-mapping will be performed
@@ -69,7 +69,7 @@ finemapping_results=gent_finemap(
 Here is an example showing how you can perform fine-mapping by first identifying significant loci from the data:
 ```
 finemapping_results=gent_finemap(
-    gent_results=gent_results,      # output of gent_genomewide(), mugent_genomewide(), or xgent_genomewide()
+    gent_results=gent_results,      # output of gent_genomewide(), mugent_genomewide()$MuGenT, or xgent_genomewide()
     ld_population='EUR',            # LD population, one of 'EUR', 'AFR', 'EAS', 'SAS', or 'AMR
     gwas_n=50000,                   # GWAS sample size
     index_genes=NULL,               # if NULL, will find loci automatically for fine-mapping
@@ -105,7 +105,7 @@ The meaning of the output is this
 ```
 # assumes gent_results is the output of gent_genomewide(), mugent_genomewide(), or xgent_genomewide()
 finemapping_results=gent_finemap(
-    gent_results=gent_results,      # output of gent_genomewide(), mugent_genomewide(), or xgent_genomewide()
+    gent_results=gent_results,      # output of gent_genomewide(), mugent_genomewide()$MuGenT, or xgent_genomewide()
     ld_population='EUR',            # LD population, one of 'EUR', 'AFR', 'EAS', 'SAS', or 'AMR
     gwas_n=50000,                   # GWAS sample size
     index_genes=NULL,               # if NULL, will find loci automatically for fine-mapping
