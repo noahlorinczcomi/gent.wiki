@@ -120,6 +120,7 @@ gent_qq(ad_result) + ggtitle('QQ plot of GenT (AD)')
 ```
 # UNIX
 # download GWAS summary statistics
+mkdir project_folder && cd project_folder
 wget https://ftp.ebi.ac.uk/pub/databases/gwas/summary_statistics/GCST007001-GCST008000/GCST007511/Kunkle_etal_Stage1_results.txt
 
 # download pre-computed LD matrices
@@ -148,5 +149,7 @@ ad_result=gent_genomewide(
     se='SE',                       # column name of standard error corresponding to estimated effect size of SNP in ad_gwas
     verbose=TRUE)                  # TRUE indicates that progress should be printed to the console
 
-
+# Plot summaries
+gent_manhattan(ad_result) + coord_cartesian(ylim=c(0,100))
+gent_qq(ad_result) + ggtitle('QQ plot of GenT (AD)')
 ```
