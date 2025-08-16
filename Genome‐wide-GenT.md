@@ -44,6 +44,7 @@ We can now apply gene-based association testing genome-wide.
 ```R
 library(gent)
 library(dplyr)
+library(ggplot2)
 # load Alzheimer's disease GWAS data
 ad_gwas=data.table::fread('Kunkle_etal_Stage1_results.txt') # Alzheimer's disease GWAS
 
@@ -131,6 +132,7 @@ chmod +x LD.fetch
 # R
 library(gent)
 library(dplyr)
+library(ggplot2)
 # load Alzheimer's disease GWAS data
 ad_gwas=data.table::fread('Kunkle_etal_Stage1_results.txt') # Alzheimer's disease GWAS
 
