@@ -114,6 +114,13 @@ List of 3
 
 Please see the single gene analysis [MuGenT](https://github.com/noahlorinczcomi/gent/wiki/Single%E2%80%90gene-MuGenT), [MuGenT-PH](https://github.com/noahlorinczcomi/gent/wiki/Single%E2%80%90gene-MuGenT%E2%80%90PH), and [MuGenT-Pleiotropy](https://github.com/noahlorinczcomi/gent/wiki/Single%E2%80%90gene-MuGenT%E2%80%90Pleiotropy) pages for descriptions of the column names of each output data frame.
 
+# Plotting
+You can also plot summaries of the MuGenT test results like this:
+```
+gent_manhattan(covid_result$MuGenT)
+gent_qq(covid_result$MuGenT) + ggtitle('QQ plot of COVID-19 MuGenT (EUR and AFR)')
+```
+
 # TL;DR
 ```
 # UNIX
@@ -149,5 +156,9 @@ covid_result=mugent_genomewide(
     position_list = list(EUR='POS', AFR='POS'),       # column names of SNP base pair positions (hg19)
     effect_allele_list = list(EUR='ALT', AFR='ALT'),  # effect allele column names
     z_list = list(EUR='z', AFR='z'),                  # Z-statistic column is not present in either GWAS so set NULL
-    verbose = TRUE)                                   # TRUE indicates progress should be printed to the console      
+    verbose = TRUE)                                   # TRUE indicates progress should be printed to the console 
+
+# Plot summaries
+gent_manhattan(covid_result)
+gent_qq(covid_result) + ggtitle('QQ plot of COVID-19 MuGenT (EUR and AFR)')
 ```
