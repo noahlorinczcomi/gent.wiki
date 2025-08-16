@@ -54,6 +54,7 @@ We can now apply gene-based association testing genome-wide. Unlike GenT, MuGenT
 ```R
 library(gent)
 library(dplyr)
+library(ggplot2)
 
 # load full GWAS summary statistics for European (eur_gwas) and African (afr_gwas) populations
 eur_gwas=data.table::fread('HOSPITALIZED_vs_POPULATION_EUR.tsv.gz') # European COVID GWAS
@@ -138,6 +139,8 @@ chmod +x LD.fetch
 # R
 library(gent)
 library(dplyr)
+library(ggplot2)
+
 # load full GWAS summary statistics for European (eur_gwas) and African (afr_gwas) populations
 eur_gwas=data.table::fread('COVID19_HGI_B2_ALL_eur_leave23andme_20220403.tsv.gz') # European COVID GWAS
 afr_gwas=data.table::fread('COVID19_HGI_B2_ALL_afr_leave23andme_20220403.tsv.gz') # African COVID GWAS
