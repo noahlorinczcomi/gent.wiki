@@ -1,4 +1,4 @@
-Jump to [**TL;DR**](https://github.com/noahlorinczcomi/gent/wiki/Genome%E2%80%90wide-MuGenT#tldr)
+[**TL;DR**](https://github.com/noahlorinczcomi/gent/wiki/Genome%E2%80%90wide-MuGenT#tldr)
 
 On this page, we walk through an example of genome-wide gene-based association testing using MuGenT in two populations.
 * **MuGenT** tests the alternative hypothesis that at least one SNP in a gene-specific set is associated with a phenotype in at least one population.
@@ -11,7 +11,6 @@ The `mugent_genomwide()` function will automatically perform MuGenT, MuGenT-PH, 
 ## Download GWAS summary statistics
 We will use the hospitalized COVID vs population control GWAS performed in European (EUR) and African (AFR) populations separately. Download the data like this:
 ```
-cd data
 wget -O HOSPITALIZED_vs_POPULATION_AFR.tsv.gz https://storage.googleapis.com/covid19-hg-public/freeze_7/results/20220403/pop_spec/sumstats/COVID19_HGI_B2_ALL_afr_leave23andme_20220403.tsv.gz
 wget -O HOSPITALIZED_vs_POPULATION_EUR.tsv.gz https://storage.googleapis.com/covid19-hg-public/freeze_7/results/20220403/pop_spec/sumstats/COVID19_HGI_B2_ALL_eur_leave23andme_20220403.tsv.gz
 ```
@@ -26,12 +25,25 @@ The GWAS summary statistics from both populations must at least have these colum
 
 We have added good choices for each of these column names, but later you can specify which names you are using so these are not required.
 
-## Linkage disequilibrium reference
-Linkage disequilibrium (LD) reference panels are used to estimate LD correlations between SNPs in gene-specific sets. We have pre-computed these correlations for each gene (-/+50Kb SNP windows around hg19 start/end) for approximately 18,000 genes using the 1000 Genomes Phase 3 reference panels for EUR, AFR, EAS, SAS, and AMR populations. 
+## Pre-computed LD matrices
+We need estimates of the LD between SNPs in gene-specific sets. We pre-computed LD matrices for approximately 18,000 genes using the 1000 Genomes Phase 3 reference panels for EUR, AFR, EAS, SAS, and AMR populations. SNPs within -/+50Kb windows around the Ensembl hg19 gene start/end positions were assigned to gene-specific sets.
 
-They are loaded internally by the `gent` R package after downloading them using the `LD.fetch` utility [here](https://github.com/noahlorinczcomi/gent/LD/fetch). Go to our [Using the LD Matrix](https://github.com/noahlorinczcomi/gent/wiki/Using-the-LD-Matrix) page for more information.
-
-The analysis code below assumes that you have executed `LD.fetch` in the `/ld_directory` directory.
+If you want to use our pre-computed matrices (recommended), first download the `LD.fetch` utility:
+```
+wget https://raw.githubusercontent.com/noahlorinczcomi/gent/refs/heads/main/LD.fetch
+chmod +x LD.fetch
+```
+Next, download LD matrices for `EUR`, `AFR`, `EAS`, `SAS`, `AMR`, or `ALL` populations in the `ld_matrices` directory like this:
+```
+./LD.fetch AFR ld_matrices
+./LD.fetch EUR ld_matrices
+```
+In your current working directory, you will then see:
+```
+ld_matrices/AFR/chr<1-22>
+ld_matrices/EUR/chr<1-22>
+```
+When running `gent`, you simply have to provide the relative path to the `ld_matrices/` directory and indicate the populations as any combination of `EUR`, `AFR`, `EAS`, `SAS`, or `AMR` (see the [MuGenT Analysis](https://github.com/noahlorinczcomi/gent/wiki/Genome%E2%80%90wide-MuGenT-%26--post%E2%80%90hoc-tests/_edit#mugent-analysis) section).
 
 # MuGenT Analysis
 We can now apply gene-based association testing genome-wide. Unlike GenT, MuGenT requires specifying multiple GWAS summary statistics and multiple LD reference populations. (Note that this function can also be used for a multi-trait analysis in a single population, though we don't discuss that here).
@@ -40,8 +52,8 @@ library(gent)
 library(dplyr)
 
 # load full GWAS summary statistics for European (eur_gwas) and African (afr_gwas) populations
-eur_gwas=fread('HOSPITALIZED_vs_POPULATION_EUR.tsv.gz') # European COVID GWAS
-afr_gwas=fread('HOSPITALIZED_vs_POPULATION_AFR.tsv.gz') # African COVID GWAS
+eur_gwas=data.table::fread('HOSPITALIZED_vs_POPULATION_EUR.tsv.gz') # European COVID GWAS
+afr_gwas=data.table::fread('HOSPITALIZED_vs_POPULATION_AFR.tsv.gz') # African COVID GWAS
 
 # add Z-scores
 eur_gwas=eur_gwas %>% mutate(z=all_inv_var_meta_beta/all_inv_var_meta_sebeta)
@@ -51,7 +63,7 @@ afr_gwas=afr_gwas %>% mutate(z=all_inv_var_meta_beta/all_inv_var_meta_sebeta)
 covid_result=mugent_genomewide(
     gwas_list = list(EUR=eur_gwas, AFR=afr_gwas),     # full GWAS summary statistics in each population
     ld_population_list = list(EUR='EUR', AFR='AFR'),  # populations of the LD references to use (matching GWAS order)
-    ld_directory='ld_directory',                      # directory in which you executed LD.fetch
+    ld_directory = 'ld_matrices',                     # directory in which all LD matrices were saved (second argument to LD.fetch)
     KbWindow = 50,                                    # Kb window size of SNP-gene set assignment
     snp_list = list(EUR='rsid', AFR='rsid'),          # column names of unique SNP identifiers
     chromosome_list = list(EUR='#CHR', AFR='#CHR'),   # column names of chromosomes
@@ -98,7 +110,6 @@ List of 3
 
 Please see the single gene analysis [MuGenT](https://github.com/noahlorinczcomi/gent/wiki/Single%E2%80%90gene-MuGenT), [MuGenT-PH](https://github.com/noahlorinczcomi/gent/wiki/Single%E2%80%90gene-MuGenT%E2%80%90PH), and [MuGenT-Pleiotropy](https://github.com/noahlorinczcomi/gent/wiki/Single%E2%80%90gene-MuGenT%E2%80%90Pleiotropy) pages for descriptions of the column names of each output data frame.
 
-
 # TL;DR
 ```
 # UNIX
@@ -108,8 +119,10 @@ wget https://storage.googleapis.com/covid19-hg-public/freeze_7/results/20220403/
 wget https://storage.googleapis.com/covid19-hg-public/freeze_7/results/20220403/pop_spec/sumstats/COVID19_HGI_B2_ALL_eur_leave23andme_20220403.tsv.gz
 
 # download pre-computed LD matrices
-wget <LD MATRIX ONLINE LOCATION/gene_ld_matrices.tar.gz>
-tar -xzf gene_ld_matrices_1kgv3.tar.gz
+wget https://raw.githubusercontent.com/noahlorinczcomi/gent/refs/heads/main/LD.fetch
+chmod +x LD.fetch
+./LD.fetch AFR ld_matrices
+./LD.fetch EUR ld_matrices
 
 # R
 library(gent)
@@ -125,6 +138,7 @@ afr_gwas=afr_gwas %>% mutate(z=all_inv_var_meta_beta/all_inv_var_meta_sebeta)
 covid_result=mugent_genomewide(
     gwas_list = list(EUR=eur_gwas, AFR=afr_gwas),     # full GWAS summary statistics in each population
     ld_population_list = list(EUR='EUR', AFR='AFR'),  # populations of the LD references to use (matching GWAS order)
+    ld_directory = 'ld_matrices',                     # directory in which all LD matrices were saved (second argument to LD.fetch)
     KbWindow = 50,                                    # Kb window size of SNP-gene set assignment
     snp_list = list(EUR='rsid', AFR='rsid'),          # column names of unique SNP identifiers
     chromosome_list = list(EUR='#CHR', AFR='#CHR'),   # column names of chromosomes
