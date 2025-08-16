@@ -1,6 +1,6 @@
 [**TL;DR**](https://github.com/noahlorinczcomi/gent/wiki/Genome%E2%80%90wide-GenT#tldr)
 
-This page provides a full example of genome-wide gene-based association testing using GenT. GenT tests the alternative hypothesis that any SNP in a gene-specific set is associated with a phenotype vs the null that no SNP is associated with the phenotype.
+This page provides a full example of genome-wide gene-based association testing using GenT. GenT tests the alternative hypothesis that any SNP in a gene-specific set is associated with a phenotype vs the null that no SNP is associated with the phenotype. See the single-gene GenT [page](https://github.com/noahlorinczcomi/gent/wiki/Single%E2%80%90gene-GenT) for additional test details.
 
 # Data
 ## Download GWAS summary statistics
@@ -16,12 +16,12 @@ The GWAS summary statistics must at least have these columns:
 * **effect allele** (`effect_allele`): Allele to which SNP associations with the GWAS phenotype correspond
 * **Z-statistic** (`z`): Z-statistic of association between SNP and GWAS phenotype (estimated effect size divided by standard error)
 
-We have added good choices for each of these column names, but later you can specify which names you are using so these are not required.
+We have stated good choices for each of these column names, but later you can specify which names you are using so these are not required.
 
 ## Pre-computed LD matrices
-We need estimates of the LD between SNPs in gene-specific sets. We pre-computed LD matrices for approximately 18,000 genes using the 1000 Genomes Phase 3 reference panels for EUR, AFR, EAS, SAS, and AMR populations. SNPs within -/+50Kb windows around the Ensembl hg19 gene start/end positions were assigned to gene-specific sets.
+We need estimates of the LD between SNPs in gene-specific sets. We pre-computed LD matrices for approximately 18,000 genes using the [1000 Genomes Phase 3 reference panels](https://www.internationalgenome.org/category/phase-3/) for EUR, AFR, EAS, SAS, and AMR populations. SNPs within -/+50Kb windows around the [Ensembl](https://useast.ensembl.org/biomart/martview) hg19 gene start/end positions were assigned to gene-specific sets.
 
-If you want to use our pre-computed matrices (recommended), first download the `LD.fetch` utility:
+We recommend using our pre-computed LD matrices. To download ours, first download the `LD.fetch` utility:
 ```
 wget https://raw.githubusercontent.com/noahlorinczcomi/gent/refs/heads/main/LD.fetch
 chmod +x LD.fetch
@@ -34,13 +34,17 @@ In your current working directory, you will then see `ld_matrices/EUR/chr1`, `ld
 
 When running `gent`, you simply have to provide the relative path to the `ld_matrices/` directory and indicate the population as `EUR`, `AFR`, `EAS`, `SAS`, or `AMR` (see the [GenT Analysis](https://github.com/noahlorinczcomi/gent/wiki/Genome%E2%80%90wide-GenT/_edit#gent-analysis) section).
 
-*NOTE*: Running `./LD.fetch ALL ld_matrices` will download LD matrices for all genes for EUR, AFR, EAS, SAS, and AMR populations.
+*NOTES* 
+- Running `./LD.fetch ALL ld_matrices` will download LD matrices for all genes for EUR, AFR, EAS, SAS, and AMR populations.
+-  If you want to calculate and use your own LD matrices, see our [Computing your own LD](https://github.com/noahlorinczcomi/gent/wiki/Using-the-LD-Matrix#computing-your-own-ld) page.
+
 
 # GenT Analysis
 We can now apply gene-based association testing genome-wide.
 ```R
 library(gent)
 library(dplyr)
+# load Alzheimer's disease GWAS data
 ad_gwas=data.table::fread('Kunkle_etal_Stage1_results.txt') # Alzheimer's disease GWAS
 
 # calculate SNP Z-scores
@@ -126,6 +130,7 @@ chmod +x LD.fetch
 # R
 library(gent)
 library(dplyr)
+# load Alzheimer's disease GWAS data
 ad_gwas=data.table::fread('Kunkle_etal_Stage1_results.txt') # Alzheimer's disease GWAS
 
 # Genome-wide gene-based association testing (GenT)
