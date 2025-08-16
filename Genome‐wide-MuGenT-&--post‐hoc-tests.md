@@ -26,9 +26,9 @@ The GWAS summary statistics from both populations must at least have these colum
 We have added good choices for each of these column names, but later you can specify which names you are using so these are not required.
 
 ## Pre-computed LD matrices
-We need estimates of the LD between SNPs in gene-specific sets. We pre-computed LD matrices for approximately 18,000 genes using the 1000 Genomes Phase 3 reference panels for EUR, AFR, EAS, SAS, and AMR populations. SNPs within -/+50Kb windows around the Ensembl hg19 gene start/end positions were assigned to gene-specific sets.
+We need estimates of the LD between SNPs in gene-specific sets. We pre-computed LD matrices for approximately 18,000 genes using the [1000 Genomes Phase 3 reference panels](https://www.internationalgenome.org/category/phase-3/) for EUR, AFR, EAS, SAS, and AMR populations. SNPs within -/+50Kb windows around the [Ensembl](https://useast.ensembl.org/biomart/martview) hg19 gene start/end positions were assigned to gene-specific sets.
 
-If you want to use our pre-computed matrices (recommended), first download the `LD.fetch` utility:
+We recommend using our pre-computed LD matrices. To download ours, first download the `LD.fetch` utility:
 ```
 wget https://raw.githubusercontent.com/noahlorinczcomi/gent/refs/heads/main/LD.fetch
 chmod +x LD.fetch
@@ -44,6 +44,10 @@ ld_matrices/AFR/chr<1-22>
 ld_matrices/EUR/chr<1-22>
 ```
 When running `gent`, you simply have to provide the relative path to the `ld_matrices/` directory and indicate the populations as any combination of `EUR`, `AFR`, `EAS`, `SAS`, or `AMR` (see the [MuGenT Analysis](https://github.com/noahlorinczcomi/gent/wiki/Genome%E2%80%90wide-MuGenT-%26--post%E2%80%90hoc-tests/_edit#mugent-analysis) section).
+
+*NOTES* 
+- Running `./LD.fetch ALL ld_matrices` will download LD matrices for all genes for EUR, AFR, EAS, SAS, and AMR populations.
+-  If you want to calculate and use your own LD matrices, see our [Computing your own LD](https://github.com/noahlorinczcomi/gent/wiki/Using-the-LD-Matrix#computing-your-own-ld) page.
 
 # MuGenT Analysis
 We can now apply gene-based association testing genome-wide. Unlike GenT, MuGenT requires specifying multiple GWAS summary statistics and multiple LD reference populations. (Note that this function can also be used for a multi-trait analysis in a single population, though we don't discuss that here).
