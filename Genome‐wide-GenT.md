@@ -1,6 +1,6 @@
-We will go through a full example of genome-wide gene-based association testing using GenT. GenT tests the alternative hypothesis that any SNP in a gene-specific set is associated with a phenotype vs the null that no SNP is associated with the phenotype.
+[**TL;DR**](https://github.com/noahlorinczcomi/gent/wiki/Genome%E2%80%90wide-GenT#tldr)
 
-Jump to [**TL;DR**](https://github.com/noahlorinczcomi/gent/wiki/Genome%E2%80%90wide-GenT#tldr)
+We will go through a full example of genome-wide gene-based association testing using GenT. GenT tests the alternative hypothesis that any SNP in a gene-specific set is associated with a phenotype vs the null that no SNP is associated with the phenotype.
 
 # Data
 ## Download GWAS summary statistics
@@ -18,11 +18,23 @@ The GWAS summary statistics must at least have these columns:
 
 We have added good choices for each of these column names, but later you can specify which names you are using so these are not required.
 
-Linkage disequilibrium (LD) reference panels are used to estimate LD correlations between SNPs in gene-specific sets. We have pre-computed these correlations for each gene (-/+50Kb SNP windows around hg19 start/end) for approximately 18,000 genes using the 1000 Genomes Phase 3 reference panels for EUR, AFR, EAS, SAS, and AMR populations. 
+## Pre-computed LD matrices
+We need estimates of the LD between SNPs in gene-specific sets. We pre-computed LD matrices for approximately 18,000 genes using the 1000 Genomes Phase 3 reference panels for EUR, AFR, EAS, SAS, and AMR populations. SNPs within -/+50Kb windows around the Ensembl hg19 gene start/end positions were assigned to gene-specific sets.
 
-They are loaded internally by the `gent` R package after downloading them using the `LD.fetch` utility [here](https://github.com/noahlorinczcomi/gent/LD/fetch). Go to our [Using the LD Matrix](https://github.com/noahlorinczcomi/gent/wiki/Using-the-LD-Matrix) page for more information.
+If you want to use our pre-computed matrices (recommended), first download the `LD.fetch` utility:
+```
+wget https://raw.githubusercontent.com/noahlorinczcomi/gent/refs/heads/main/LD.fetch
+chmod +x LD.fetch
+```
+Next, download LD matrices for `EUR`, `AFR`, `EAS`, `SAS`, `AMR`, or `ALL` populations in the `ld_matrices` directory like this:
+```
+./LD.fetch EUR ld_matrices
+```
+In your current working directory, you will then see `ld_matrices/EUR/chr1`, `ld_matrices/EUR/chr2`, ..., and `ld_matrices/EUR/chr22`.
 
-The analysis code below assumes that you have executed `LD.fetch` in the `/ld_directory` directory.
+When running `gent`, you simply have to provide the relative path to the `ld_matrices/` directory and indicate the population as `EUR`, `AFR`, `EAS`, `SAS`, or `AMR` (see the [GenT Analysis](https://github.com/noahlorinczcomi/gent/wiki/Genome%E2%80%90wide-GenT/_edit#gent-analysis) section).
+
+*NOTE*: Running `./LD.fetch ALL ld_matrices` will download LD matrices for all genes for EUR, AFR, EAS, SAS, and AMR populations.
 
 # GenT Analysis
 We can now apply gene-based association testing genome-wide.
@@ -38,7 +50,7 @@ ad_gwas=ad_gwas %>% mutate(z=Beta/SE)
 ad_result=gent_genomewide(
     gwas=ad_gwas,                  # full GWAS summary statistics
     ld_population='EUR',           # population of the LD reference to use. must match your GWAS population
-    ld_directory='ld_directory',   # directory in which you executed LD.fetch
+    ld_directory='ld_matrices',    # directory in which LD matrices were saved (second argument to LD.fetch)
     KbWindow=50,                   # Kb window size. SNPs which are within this window will be tested in gene-specific sets
     snp='MarkerName',              # column name of unique SNP identifier in ad_gwas
     chromosome='Chromosome',       # column name of chromosome in ad_gwas
@@ -107,8 +119,9 @@ gent_qq(ad_result) + ggtitle('QQ plot of GenT (AD)')
 wget https://ftp.ebi.ac.uk/pub/databases/gwas/summary_statistics/GCST007001-GCST008000/GCST007511/Kunkle_etal_Stage1_results.txt
 
 # download pre-computed LD matrices
-wget <LD MATRIX ONLINE LOCATION/gene_ld_matrices.tar.gz>
-tar -xzf gene_ld_matrices_1kgv3.tar.gz
+wget https://raw.githubusercontent.com/noahlorinczcomi/gent/refs/heads/main/LD.fetch
+chmod +x LD.fetch
+./LD.fetch EUR ld_matrices
 
 # R
 library(gent)
@@ -117,9 +130,10 @@ ad_gwas=data.table::fread('Kunkle_etal_Stage1_results.txt') # Alzheimer's diseas
 
 # Genome-wide gene-based association testing (GenT)
 ad_result=gent_genomewide(
-    gwas=ad_gwas,                       # full GWAS summary statistics
+    gwas=ad_gwas,                  # full GWAS summary statistics
     KbWindow=50,                   # Kb window size. SNPs which are within this window will be tested in gene-specific sets
     ld_population='EUR',           # population of the LD reference to use. must match your GWAS population
+    ld_directory='ld_matrices',    # directory in which LD matrices were saved (second argument to LD.fetch)
     snp='MarkerName',              # column name of unique SNP identifier in ad_gwas
     chromosome='Chromosome',       # column name of chromosome in ad_gwas
     position='Position',           # column name of SNP base pair position (hg19) in ad_gwas
