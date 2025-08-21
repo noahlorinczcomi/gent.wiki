@@ -14,6 +14,6 @@ Jump to examples for testing **genome-wide**:
 * [xGenT](https://github.com/noahlorinczcomi/gent/wiki/Genome%E2%80%90wide-xGenT) `gent::xgent_genomewide()`
 * [MuGenT](https://github.com/noahlorinczcomi/gent/wiki/Genome%E2%80%90wide-MuGenT) `gent::mugent_genomewide()`
   - Also performs the post-hoc **MuGenT Population heterogeneity** and **MuGenT Pleiotropy** tests
-* [Fine-mapping gene-based test statistics](https://github.com/noahlorinczcomi/gent/wiki/Genome%E2%80%90wide-GenT%E2%80%90Finemap) `gent::gent_pips_genomewide()`
+* [Fine-mapping gene-based test statistics](https://github.com/noahlorinczcomi/gent/wiki/Fine%E2%80%90mapping-gene-statistics) `gent::gent_finemap()`
 
 
