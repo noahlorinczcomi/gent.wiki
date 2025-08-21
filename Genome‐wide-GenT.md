@@ -137,6 +137,7 @@ library(ggplot2)
 
 # load Alzheimer's disease GWAS data
 ad_gwas=data.table::fread('Kunkle_etal_Stage1_results.txt') # Alzheimer's disease GWAS
+ad_gwas %>% mutate(z=Beta/SE)
 
 # Genome-wide gene-based association testing (GenT)
 ad_result=gent_genomewide(
