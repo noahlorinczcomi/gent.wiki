@@ -1,1 +1,1 @@
-Since every xQTL data type can differ, we recommend running GenT integrating xQTLs by using the gene-specific `gent()` function with added weights. Please refer to the [Single-gene Gent](https://github.com/noahlorinczcomi/gent/wiki/Single%E2%80%90gene-GenT) page for more information.
+Since every xQTL data type can differ, we recommend running GenT integrating xQTLs by using the gene-specific `gent()` function with added weights. Please refer to the [Single-gene xGent](https://github.com/noahlorinczcomi/gent/wiki/Single%E2%80%90gene-xGenT) page for more information.
