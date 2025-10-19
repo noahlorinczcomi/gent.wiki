@@ -24,24 +24,24 @@ This will create the `ld_matrices/EUR/chr{1-22}` and `ld_matrices/AFR/chr{1-22}`
 ```
 /EUR
  |- chr1
-   |- PNRC2.Rds
-   |- SRSF10.Rds
-   |- ...
+ |--- PNRC2.Rds
+ |--- SRSF10.Rds
+ |--- ...
  |- chr2
-   |- FAM110C.Rds
-   |- SH3YL1.Rds
-   |- ...
+ |--- FAM110C.Rds
+ |--- SH3YL1.Rds
+ |--- ...
  |- ...
 
 /AFR
- |- chr1
-   |- PNRC2.Rds
-   |- SRSF10.Rds
-   |- ...
+ |--- chr1
+ |--- PNRC2.Rds
+ |--- SRSF10.Rds
+ |--- ...
  |- chr2
-   |- FAM110C.Rds
-   |- SH3YL1.Rds
-   |- ...
+ |--- FAM110C.Rds
+ |--- SH3YL1.Rds
+ |--- ...
  |- ...
 ```
 
