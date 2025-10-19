@@ -17,7 +17,7 @@ Fine-mapping is performed using the Sum of Single Effects (SuSiE) [R package](ht
 Let `gent_results` represent the genome-wide results obtained after running, for example, the genome-wide GenT analysis on the [Genome-wide GenT Wiki page](https://github.com/noahlorinczcomi/gent/wiki/Genome%E2%80%90wide-GenT).
 
 Therefore, the input data should looks this:
-```
+```R
 str(gent_results)
 tibble [43 × 12] (S3: tbl_df/tbl/data.frame)
  $ pval        : num [1:43] 0.209 0.252 0.372 0.192 0.248 ...
@@ -42,7 +42,7 @@ We provide this matrix of correlations for approximately 18,000 genes for Europe
 This matrix was calculated using the method defined in the [GenT preprint](https://dx.doi.org/10.2139/ssrn.5080346) and [BPACT preprint](https://doi.org/10.1101/2025.03.17.25324106).
 
 `gent_finemap()` internally loads this correlation matrix automatically, but you can also load them yourself like this:
-```
+```R
 data(EURGenTStatLD) # European population
 data(AFRGenTStatLD) # African population
 data(EASGenTStatLD) # East Asian population
@@ -55,7 +55,7 @@ Fine-mapping is only performed in certain loci. You can either [(a)](https://git
 
 ### Using pre-defined loci
 Here is an example showing how you can perform fine-mapping around the *CR1* and *MYCL* genes:
-```
+```R
 finemapping_results=gent_finemap(
     gent_results=gent_results,      # output of gent_genomewide(), mugent_genomewide()$MuGenT, or xgent_genomewide()
     ld_population='EUR',            # LD population, one of 'EUR', 'AFR', 'EAS', 'SAS', or 'AMR
@@ -67,7 +67,7 @@ finemapping_results=gent_finemap(
 
 ### Finding test loci from the data
 Here is an example showing how you can perform fine-mapping by first identifying significant loci from the data:
-```
+```R
 finemapping_results=gent_finemap(
     gent_results=gent_results,      # output of gent_genomewide(), mugent_genomewide()$MuGenT, or xgent_genomewide()
     ld_population='EUR',            # LD population, one of 'EUR', 'AFR', 'EAS', 'SAS', or 'AMR
@@ -83,7 +83,7 @@ These loci are centered around the gene with the smallest gene-based association
 
 ## Output
 The output looks like this:
-```
+```R
 str(finemapping_results)
 tibble [49 × 9] (S3: tbl_df/tbl/data.frame)
  $ gene            : chr [1:49] "C1orf116" "C4BPA" "C4BPB" "CD34" ...
@@ -102,7 +102,7 @@ The meaning of the output is this
 * `finemapping_CS`: SuSiE credible set (NA if not in any credible set; set numbering is arbitrary)
 
 ## TL;DR
-```
+```R
 # assumes gent_results is the output of gent_genomewide(), mugent_genomewide(), or xgent_genomewide()
 finemapping_results=gent_finemap(
     gent_results=gent_results,      # output of gent_genomewide(), mugent_genomewide()$MuGenT, or xgent_genomewide()
