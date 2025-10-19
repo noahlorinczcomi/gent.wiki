@@ -4,7 +4,7 @@
 For example, in an LD reference set with PLINK-formatted `.bim`, `.fam`, and `.bed` files, the `A1` allele is the reference. You must therefore match your GWAS effect alleles to these reference alleles.
 
 A pseudo example of how to do this in R is the following:
-```
+```R
 library(dplyr)
 bim=data.table::fread('EUR.bim') %>% select(rsid=V2, A1=V5)         # assumes standard format of .bim files
 gwas=data.table::fread('data.txt.gz') %>% left_join(bim, by='rsid') # assumes gwas$rsID column exists
@@ -60,7 +60,8 @@ An here is a fuller example:
 wget https://raw.githubusercontent.com/noahlorinczcomi/gent/refs/heads/main/LD.fetch
 chmod +x LD.fetch
 ./LD.fetch EUR ld_matrices
-
+```
+```R
 # R
 library(gent)
 library(dplyr)
@@ -83,13 +84,13 @@ ad_result=gent_genomewide(
 ## Computing your own LD
 We will show you how we compute an LD matrix for a single gene using PLINK v1.9 and our HPC. Most HPCs operate similarly to how this one is shown to.
 
-On the HPC, run:
+On the HPC, run (if you have to):
 ```
 module load plink/1.90
 ```
 
 Now in R on the HPC, run:
-```
+```R
 # this R function using PLINK in the background
 get_ld=function(rsids, ld_reference, writeable_directory=getwd()) {
   setwd(writeable_directory)
