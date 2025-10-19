@@ -67,7 +67,7 @@ ad_result=gent_genomewide(
 ```
 
 The output data frame looks like this:
-```
+```R
 str(ad_result)
 tibble [43 × 12] (S3: tbl_df/tbl/data.frame)
  $ pval        : num [1:43] 0.209 0.252 0.372 0.192 0.248 ...
@@ -129,7 +129,8 @@ wget https://ftp.ebi.ac.uk/pub/databases/gwas/summary_statistics/GCST007001-GCST
 wget https://raw.githubusercontent.com/noahlorinczcomi/gent/refs/heads/main/LD.fetch
 chmod +x LD.fetch
 ./LD.fetch EUR ld_matrices
-
+```
+```R
 # R
 library(gent)
 library(dplyr)
