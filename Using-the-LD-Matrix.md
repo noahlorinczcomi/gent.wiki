@@ -6,9 +6,9 @@ For example, in an LD reference set with PLINK-formatted `.bim`, `.fam`, and `.b
 A pseudo example of how to do this in R is the following:
 ```
 library(dplyr)
-bim=data.table::fread('EUR.bim') %>% select(rsid=V2, A1=V5)            # assumes standard format of .bim files
-gwas=data.table::fread('data.txt.gz') %>% left_join(bim, by='rsid')    # assumes gwas$rsID column exists
-gwas=gwas %>% mutate(z=ifelse(effect_allele==A1, z, -z))               # assumes gwas$effect_allele column exists
+bim=data.table::fread('EUR.bim') %>% select(rsid=V2, A1=V5)         # assumes standard format of .bim files
+gwas=data.table::fread('data.txt.gz') %>% left_join(bim, by='rsid') # assumes gwas$rsID column exists
+gwas=gwas %>% mutate(z=ifelse(effect_allele==A1, z, -z))            # assumes gwas$effect_allele column exists
 ```
 
 ## Downloading pre-computed LD
