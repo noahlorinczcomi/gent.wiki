@@ -10,7 +10,7 @@ data=readRDS(url(data_url))
 ```
 
 The data looks like this:
-```
+```R
 str(data)
  $ ad_z  : Named num [1:58] 2.098 2.012 1.123 -0.108 -2.627 ...
   ..- attr(*, "names")= chr [1:58] "rs218899" "rs218904" "rs7841459" "rs11988552" ...
