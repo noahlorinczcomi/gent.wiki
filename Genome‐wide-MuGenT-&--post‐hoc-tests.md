@@ -84,7 +84,7 @@ This returns a list that has three entries:
 3) `covid_result$MuGenT-Pleiotropy`: R `data.frame` of MuGenT-Pleiotropy testing results
 
 Here is an example of what the output looks like:
-```
+```R
 > str(covid_result)
 List of 3
  $ MuGenT           :'data.frame':	436 obs. of  8 variables:
@@ -117,7 +117,7 @@ Please see the single gene analysis [MuGenT](https://github.com/noahlorinczcomi/
 
 # Plotting
 You can also plot summaries of the MuGenT test results like this:
-```
+```R
 gent_manhattan(covid_result$MuGenT)
 gent_qq(covid_result$MuGenT) + ggtitle('QQ plot of COVID-19 MuGenT (EUR and AFR)')
 ```
@@ -135,7 +135,8 @@ wget https://raw.githubusercontent.com/noahlorinczcomi/gent/refs/heads/main/LD.f
 chmod +x LD.fetch
 ./LD.fetch AFR ld_matrices
 ./LD.fetch EUR ld_matrices
-
+```
+```R
 # R
 library(gent)
 library(dplyr)
