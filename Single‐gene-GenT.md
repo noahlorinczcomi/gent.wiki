@@ -1,7 +1,8 @@
 # TL;DR 
 
 ```R
-result = gent::gent(z=z_statistics_vector, R=ld_matrix)
+?gent
+result = gent::gent(zs=z_statistics_vector, R=ld_matrix)
 ```
 
 ---
