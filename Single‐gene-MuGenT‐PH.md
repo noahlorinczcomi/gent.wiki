@@ -1,3 +1,16 @@
+# TL;DR
+
+```R
+library(gent)
+?mugent
+result = mugent(
+    Z=z_statistics_matrix,      # variant x ancestry or trait Z-statistics
+    ldlist=list_of_ld_matrices  # ancestry- or trait-specific list of LD matrices
+)
+```
+
+---
+
 MuGenT-PH tests the null hypothesis that the gene is not associated with the disease trait at varying magnitudes across populations.
 
 ## Load example data
