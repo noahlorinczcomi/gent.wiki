@@ -2,11 +2,13 @@
 
 ```R
 library(gent)
-?mugent
-result = mugent_pleio(
-    Z=z_statistics_matrix,      # variant x ancestry or trait Z-statistics
-    ldlist=list_of_ld_matrices  # ancestry- or trait-specific list of LD matrices
+LD_list = lapply(1:5, function(.) 0.5^toeplitz(0:9))
+z = t(MASS::mvrnorm(n=5, mu=rep(0,10), Sigma=LD_matrix))
+result = mugent(
+    Z=z,            # variant x ancestry or trait Z-statistics
+    ldlist=LD_list  # ancestry- or trait-specific list of LD matrices
 )
+str(result)
 ```
 
 ---
