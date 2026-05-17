@@ -3,7 +3,7 @@
 ```R
 library(gent)
 ?mugent
-result = mugent(
+result = mugent_ph(
     Z=z_statistics_matrix,      # variant x ancestry or trait Z-statistics
     ldlist=list_of_ld_matrices  # ancestry- or trait-specific list of LD matrices
 )
