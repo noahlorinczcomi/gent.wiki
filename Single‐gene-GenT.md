@@ -1,8 +1,12 @@
 # TL;DR 
 
 ```R
+library(gent)
 ?gent
-result = gent::gent(zs=z_statistics_vector, R=ld_matrix)
+result = gent(
+    zs=z_statistics_vector,  # vector of variant Z-statistics
+    R=ld_matrix              # LD correlated matrix allele-harmonized to ``z_statistics_vector`` 
+)
 ```
 
 ---
