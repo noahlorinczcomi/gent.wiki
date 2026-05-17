@@ -1,3 +1,16 @@
+# TL;DR
+
+```R
+library(gent)
+?mugent
+result = mugent_pleio(
+    Z=z_statistics_matrix,      # variant x ancestry or trait Z-statistics
+    ldlist=list_of_ld_matrices  # ancestry- or trait-specific list of LD matrices
+)
+```
+
+---
+
 MuGenT-Pleiotropy tests the null hypothesis that the gene is not associated with the disease trait in all populations.
 
 ## Load example data
