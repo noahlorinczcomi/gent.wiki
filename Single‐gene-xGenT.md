@@ -1,3 +1,17 @@
+# TL;DR
+
+```R
+library(gent)
+?gent
+result = gent(
+    zs=z_statistics_vector,  # vector of variant Z-statistics
+    R=ld_matrix,             # LD correlated matrix allele-harmonized to ``z_statistics_vector``,
+    xqtl_Z                   # variant x xQTL context (e.g., tissue) matrix of xQTL Z-statistics
+)
+```
+
+---
+
 xGenT tests the null hypothesis that no SNPs in the gene-specific set are associated with the disease trait using an xQTL-weighted statistic. The image below shows an overview of the statistical and computational frameworks of the xGenT method.
 
 ![](https://github.com/noahlorinczcomi/gent/blob/main/overview_images/xgent_overview.png)
