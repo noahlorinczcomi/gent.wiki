@@ -1,3 +1,11 @@
+# TL;DR
+
+```R
+result = gent::mugent(Z=z_statistics_matrix, ldlist=list_of_ld_matrices)
+```
+
+---
+
 MuGenT tests the null hypothesis that no SNPs in the gene-specific set for any population are associated with the disease trait. The image below shows an overview of the statistical and computational frameworks of the MuGenT method and also shows how to perform the MuGenT-PH (MuGenT population heterogeneity) test (see the **MuGenT-PH** subsection below).
 
 ![](https://github.com/noahlorinczcomi/gent/blob/main/overview_images/mugent_overview.png)
