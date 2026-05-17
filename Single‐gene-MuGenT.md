@@ -1,7 +1,9 @@
 # TL;DR
 
 ```R
-result = gent::mugent(Z=z_statistics_matrix, ldlist=list_of_ld_matrices)
+library(gent)
+?mugent
+result = mugent(Z=z_statistics_matrix, ldlist=list_of_ld_matrices)
 ```
 
 ---
