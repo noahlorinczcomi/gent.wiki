@@ -1,3 +1,11 @@
+# TL;DR 
+
+```R
+result = gent::gent(z=z_statistics_vector, R=ld_matrix)
+```
+
+---
+
 GenT tests the null hypothesis that no SNPs in the gene-specific set are associated with the disease trait. The image below shows an overview of the statistical and computational frameworks of the GenT method.
 
 ![](https://github.com/noahlorinczcomi/gent/blob/main/overview_images/gent_overview.png)
