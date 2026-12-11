@@ -14,10 +14,11 @@ gwas=gwas %>% mutate(z=ifelse(effect_allele==A1, z, -z))            # assumes gw
 ## Downloading pre-computed LD
 We pre-computed LD matrices between all SNPs within -/+50Kb of gene start and end positions. Gene start and end positions were determined using Ensembl's [Biomart tool](https://useast.ensembl.org/info/data/biomart/index.html). LD was calculated using the [1000 Genomes Phase 3 reference](https://www.internationalgenome.org/category/phase-3/) for European (EUR), African (AFR), East and South Asian (EAS and SAS), and Admixed American (AMR) populations.
 
-You can download our pre-computed LD matrices by running the following in a UNIX environment (e.g., on an HPC) for `EUR`, `AFR`, `EAS`, `SAS`, `AMR`, or `ALL` populations like this:
+You can download our pre-computed LD matrices by running the following in a UNIX environment (e.g., on an HPC) for `EUR`, `AFR`, `EAS`, `SAS`, `AMR`, or `ALL` populations. First download the script (requires Python 3), then run it like this:
 ```
-./LD.fetch EUR ld_matrices
-./LD.fetch AFR ld_matrices
+wget https://raw.githubusercontent.com/noahlorinczcomi/gent/main/cli/src/fetch_ld.py
+python3 fetch_ld.py EUR ld_matrices
+python3 fetch_ld.py AFR ld_matrices
 ```
 
 This will create the `ld_matrices/EUR/chr{1-22}` and `ld_matrices/AFR/chr{1-22}` directories which have this structure:
@@ -49,17 +50,16 @@ This will create the `ld_matrices/EUR/chr{1-22}` and `ld_matrices/AFR/chr{1-22}`
 
 Each LD matrix (e.g., `SH3YL1.Rds`) is a `sparseMatrix` object in R.
 
-*NOTE*: You can download LD matrices for all populations at once using `./LD.fetch ALL ld_matrices`. This will create the `ld_matrices/{EUR/AFR/EAS/SAS/AMR}/chr{1-22}` directories.
+*NOTE*: You can download LD matrices for all populations at once using `python3 fetch_ld.py ALL ld_matrices`. This will create the `ld_matrices/{EUR/AFR/EAS/SAS/AMR}/chr{1-22}` directories.
 
 ## Using pre-computed LD in the `gent` R package
-We showed in the genome-wide Wiki pages for [GenT](https://github.com/noahlorinczcomi/gent/wiki/Genome%E2%80%90wide-GenT), [MuGenT](https://github.com/noahlorinczcomi/gent/wiki/Genome%E2%80%90wide-MuGenT-&--post%E2%80%90hoc-tests), and [xGenT](https://github.com/noahlorinczcomi/gent/wiki/Genome%E2%80%90wide-xGenT) that the genome-wide functions `gent_genomewide()`, `mugent_genomewide()`, and `xgent_genomewide()` accept the `ld_directory` argument. This is where you provide the directory in which LD matrices get stored by `LD.fetch`, i.e., the second argument to `LD.fetch`.
+We showed in the genome-wide Wiki pages for [GenT](https://github.com/noahlorinczcomi/gent/wiki/Genome%E2%80%90wide-GenT), [MuGenT](https://github.com/noahlorinczcomi/gent/wiki/Genome%E2%80%90wide-MuGenT-&--post%E2%80%90hoc-tests), and [xGenT](https://github.com/noahlorinczcomi/gent/wiki/Genome%E2%80%90wide-xGenT) that the genome-wide functions `gent_genomewide()`, `mugent_genomewide()`, and `xgent_genomewide()` accept the `ld_directory` argument. This is where you provide the directory in which LD matrices get stored by `fetch_ld.py`, i.e., the second argument to `fetch_ld.py`.
 
 An here is a fuller example:
 ```
 # HPC
-wget https://raw.githubusercontent.com/noahlorinczcomi/gent/refs/heads/main/LD.fetch
-chmod +x LD.fetch
-./LD.fetch EUR ld_matrices
+wget https://raw.githubusercontent.com/noahlorinczcomi/gent/main/cli/src/fetch_ld.py
+python3 fetch_ld.py EUR ld_matrices
 ```
 ```R
 # R
@@ -69,7 +69,7 @@ ad_gwas=data.table::fread('Kunkle_etal_Stage1_results.txt') # Alzheimer's diseas
 ad_result=gent_genomewide(
     gwas=ad_gwas,                  # full GWAS summary statistics
     ld_population='EUR',           # population of the LD reference to use. must match your GWAS population
-    ld_directory='ld_matrices',    # directory in which LD matrices were saved (second argument to LD.fetch)
+    ld_directory='ld_matrices',    # directory in which LD matrices were saved (second argument to fetch_ld.py)
     KbWindow=50,                   # Kb window size. SNPs which are within this window will be tested in gene-specific sets
     snp='MarkerName',              # column name of unique SNP identifier in ad_gwas
     chromosome='Chromosome',       # column name of chromosome in ad_gwas
@@ -136,7 +136,7 @@ rs10993666  0.9966760 -0.0856935  0.9966760  1.0000000 -0.359707
 rs1172936  -0.3620130  0.3721880 -0.3620130 -0.3597070  1.000000
 ```
 
-You can see from this code that it can be implemented within a `for()` loop in R after `ad_gwas`, `bimfile`, and `ld_reference` are defined and the GWAS (`ad_gwas`) and .bim files (`bimfile`) are allele-harmonized. We followed these steps to pre-compute LD matrices which can be downloaded using the `LD.fetch` utility [here](https://raw.githubusercontent.com/noahlorinczcomi/gent/refs/heads/main/LD.fetch).
+You can see from this code that it can be implemented within a `for()` loop in R after `ad_gwas`, `bimfile`, and `ld_reference` are defined and the GWAS (`ad_gwas`) and .bim files (`bimfile`) are allele-harmonized. We followed these steps to pre-compute LD matrices which can be downloaded using the `fetch_ld.py` utility [here](https://raw.githubusercontent.com/noahlorinczcomi/gent/main/cli/src/fetch_ld.py).
 
 Example algorithm that computes LD matrices for a large set of genes:
 1) Load GWAS summary statistics (name `gwas_data`)

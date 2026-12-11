@@ -28,15 +28,14 @@ We have added good choices for each of these column names, but later you can spe
 ## Pre-computed LD matrices
 We need estimates of the LD between SNPs in gene-specific sets. We pre-computed LD matrices for approximately 18,000 genes using the [1000 Genomes Phase 3 reference panels](https://www.internationalgenome.org/category/phase-3/) for EUR, AFR, EAS, SAS, and AMR populations. SNPs within -/+50Kb windows around the [Ensembl](https://useast.ensembl.org/biomart/martview) hg19 gene start/end positions were assigned to gene-specific sets.
 
-We recommend using our pre-computed LD matrices. To download ours, first download the `LD.fetch` utility:
+We recommend using our pre-computed LD matrices. To download ours, first download the `fetch_ld.py` utility (requires Python 3):
 ```
-wget https://raw.githubusercontent.com/noahlorinczcomi/gent/refs/heads/main/LD.fetch
-chmod +x LD.fetch
+wget https://raw.githubusercontent.com/noahlorinczcomi/gent/main/cli/src/fetch_ld.py
 ```
 Next, download LD matrices for `EUR`, `AFR`, `EAS`, `SAS`, `AMR`, or `ALL` populations in the `ld_matrices` directory like this:
 ```
-./LD.fetch AFR ld_matrices
-./LD.fetch EUR ld_matrices
+python3 fetch_ld.py AFR ld_matrices
+python3 fetch_ld.py EUR ld_matrices
 ```
 In your current working directory, you will then see:
 ```
@@ -46,7 +45,7 @@ ld_matrices/EUR/chr<1-22>
 When running `gent`, you simply have to provide the relative path to the `ld_matrices/` directory and indicate the populations as any combination of `EUR`, `AFR`, `EAS`, `SAS`, or `AMR` (see the [MuGenT Analysis](https://github.com/noahlorinczcomi/gent/wiki/Genome%E2%80%90wide-MuGenT-%26--post%E2%80%90hoc-tests/_edit#mugent-analysis) section).
 
 *NOTES* 
-- Running `./LD.fetch ALL ld_matrices` will download LD matrices for all genes for EUR, AFR, EAS, SAS, and AMR populations.
+- Running `python3 fetch_ld.py ALL ld_matrices` will download LD matrices for all genes for EUR, AFR, EAS, SAS, and AMR populations.
 -  If you want to calculate and use your own LD matrices, see our [Computing your own LD](https://github.com/noahlorinczcomi/gent/wiki/Using-the-LD-Matrix#computing-your-own-ld) page.
 
 # MuGenT Analysis
@@ -68,7 +67,7 @@ afr_gwas=afr_gwas %>% mutate(z=all_inv_var_meta_beta/all_inv_var_meta_sebeta)
 covid_result=mugent_genomewide(
     gwas_list = list(EUR=eur_gwas, AFR=afr_gwas),     # full GWAS summary statistics in each population
     ld_population_list = list(EUR='EUR', AFR='AFR'),  # populations of the LD references to use (matching GWAS order)
-    ld_directory = 'ld_matrices',                     # directory in which all LD matrices were saved (second argument to LD.fetch)
+    ld_directory = 'ld_matrices',                     # directory in which all LD matrices were saved (second argument to fetch_ld.py)
     KbWindow = 50,                                    # Kb window size of SNP-gene set assignment
     snp_list = list(EUR='rsid', AFR='rsid'),          # column names of unique SNP identifiers
     chromosome_list = list(EUR='#CHR', AFR='#CHR'),   # column names of chromosomes
@@ -131,10 +130,9 @@ wget https://storage.googleapis.com/covid19-hg-public/freeze_7/results/20220403/
 wget https://storage.googleapis.com/covid19-hg-public/freeze_7/results/20220403/pop_spec/sumstats/COVID19_HGI_B2_ALL_eur_leave23andme_20220403.tsv.gz
 
 # download pre-computed LD matrices
-wget https://raw.githubusercontent.com/noahlorinczcomi/gent/refs/heads/main/LD.fetch
-chmod +x LD.fetch
-./LD.fetch AFR ld_matrices
-./LD.fetch EUR ld_matrices
+wget https://raw.githubusercontent.com/noahlorinczcomi/gent/main/cli/src/fetch_ld.py
+python3 fetch_ld.py AFR ld_matrices
+python3 fetch_ld.py EUR ld_matrices
 ```
 ```R
 # R
@@ -153,7 +151,7 @@ afr_gwas=afr_gwas %>% mutate(z=all_inv_var_meta_beta/all_inv_var_meta_sebeta)
 covid_result=mugent_genomewide(
     gwas_list = list(EUR=eur_gwas, AFR=afr_gwas),     # full GWAS summary statistics in each population
     ld_population_list = list(EUR='EUR', AFR='AFR'),  # populations of the LD references to use (matching GWAS order)
-    ld_directory = 'ld_matrices',                     # directory in which all LD matrices were saved (second argument to LD.fetch)
+    ld_directory = 'ld_matrices',                     # directory in which all LD matrices were saved (second argument to fetch_ld.py)
     KbWindow = 50,                                    # Kb window size of SNP-gene set assignment
     snp_list = list(EUR='rsid', AFR='rsid'),          # column names of unique SNP identifiers
     chromosome_list = list(EUR='#CHR', AFR='#CHR'),   # column names of chromosomes

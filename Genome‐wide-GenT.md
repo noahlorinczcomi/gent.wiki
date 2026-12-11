@@ -21,21 +21,20 @@ We have stated good choices for each of these column names, but later you can sp
 ## Pre-computed LD matrices
 We need estimates of the LD between SNPs in gene-specific sets. We pre-computed LD matrices for approximately 18,000 genes using the [1000 Genomes Phase 3 reference panels](https://www.internationalgenome.org/category/phase-3/) for EUR, AFR, EAS, SAS, and AMR populations. SNPs within -/+50Kb windows around the [Ensembl](https://useast.ensembl.org/biomart/martview) hg19 gene start/end positions were assigned to gene-specific sets.
 
-We recommend using our pre-computed LD matrices. To download ours, first download the `LD.fetch` utility:
+We recommend using our pre-computed LD matrices. To download ours, first download the `fetch_ld.py` utility (requires Python 3):
 ```
-wget https://raw.githubusercontent.com/noahlorinczcomi/gent/refs/heads/main/LD.fetch
-chmod +x LD.fetch
+wget https://raw.githubusercontent.com/noahlorinczcomi/gent/main/cli/src/fetch_ld.py
 ```
 Next, download LD matrices for `EUR`, `AFR`, `EAS`, `SAS`, `AMR`, or `ALL` populations in the `ld_matrices` directory like this:
 ```
-./LD.fetch EUR ld_matrices
+python3 fetch_ld.py EUR ld_matrices
 ```
 In your current working directory, you will then see `ld_matrices/EUR/chr1`, `ld_matrices/EUR/chr2`, ..., and `ld_matrices/EUR/chr22`.
 
 When running `gent`, you simply have to provide the relative path to the `ld_matrices/` directory and indicate the population as `EUR`, `AFR`, `EAS`, `SAS`, or `AMR` (see the [GenT Analysis](https://github.com/noahlorinczcomi/gent/wiki/Genome%E2%80%90wide-GenT/_edit#gent-analysis) section).
 
 *NOTES* 
-- Running `./LD.fetch ALL ld_matrices` will download LD matrices for all genes for EUR, AFR, EAS, SAS, and AMR populations.
+- Running `python3 fetch_ld.py ALL ld_matrices` will download LD matrices for all genes for EUR, AFR, EAS, SAS, and AMR populations.
 -  If you want to calculate and use your own LD matrices, see our [Computing your own LD](https://github.com/noahlorinczcomi/gent/wiki/Using-the-LD-Matrix#computing-your-own-ld) page.
 
 
@@ -56,7 +55,7 @@ ad_gwas=ad_gwas %>% mutate(z=Beta/SE)
 ad_result=gent_genomewide(
     gwas=ad_gwas,                  # full GWAS summary statistics
     ld_population='EUR',           # population of the LD reference to use. must match your GWAS population
-    ld_directory='ld_matrices',    # directory in which LD matrices were saved (second argument to LD.fetch)
+    ld_directory='ld_matrices',    # directory in which LD matrices were saved (second argument to fetch_ld.py)
     KbWindow=50,                   # Kb window size. SNPs which are within this window will be tested in gene-specific sets
     snp='MarkerName',              # column name of unique SNP identifier in ad_gwas
     chromosome='Chromosome',       # column name of chromosome in ad_gwas
@@ -126,9 +125,8 @@ mkdir project_folder && cd project_folder
 wget https://ftp.ebi.ac.uk/pub/databases/gwas/summary_statistics/GCST007001-GCST008000/GCST007511/Kunkle_etal_Stage1_results.txt
 
 # download pre-computed LD matrices
-wget https://raw.githubusercontent.com/noahlorinczcomi/gent/refs/heads/main/LD.fetch
-chmod +x LD.fetch
-./LD.fetch EUR ld_matrices
+wget https://raw.githubusercontent.com/noahlorinczcomi/gent/main/cli/src/fetch_ld.py
+python3 fetch_ld.py EUR ld_matrices
 ```
 ```R
 # R
@@ -145,7 +143,7 @@ ad_result=gent_genomewide(
     gwas=ad_gwas,                  # full GWAS summary statistics
     KbWindow=50,                   # Kb window size. SNPs which are within this window will be tested in gene-specific sets
     ld_population='EUR',           # population of the LD reference to use. must match your GWAS population
-    ld_directory='ld_matrices',    # directory in which LD matrices were saved (second argument to LD.fetch)
+    ld_directory='ld_matrices',    # directory in which LD matrices were saved (second argument to fetch_ld.py)
     snp='MarkerName',              # column name of unique SNP identifier in ad_gwas
     chromosome='Chromosome',       # column name of chromosome in ad_gwas
     position='Position',           # column name of SNP base pair position (hg19) in ad_gwas
